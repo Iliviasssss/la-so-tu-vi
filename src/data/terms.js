@@ -37,5 +37,5 @@ export const SYMBOLS = [
   ['ĐV.', 'Nếu lấy cung đại vận hiện tại làm Mệnh thì cung này đóng vai trò gì. Ví dụ ĐV.Tài là cung tiền bạc của 10 năm này.'],
   ['LN.', 'Giống ĐV. nhưng tính riêng cho năm đang xem.'],
   ['Chữ "năm" ở đáy ô', 'Những năm mang chi đó thì tiểu vận đi vào cung này. Chữ này không liên quan đến Tràng Sinh, Tuyệt... nằm cạnh nó.'],
-  ['L. và chữ nghiêng', 'Sao lưu, chỉ có tác dụng trong năm đang xem.'],
+  ['Chữ L. ở đầu tên sao', 'Sao lưu, chỉ có tác dụng trong năm đang xem.'],
 ]

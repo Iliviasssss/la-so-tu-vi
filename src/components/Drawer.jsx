@@ -93,7 +93,7 @@ export default function Drawer({ chart, luck, target, onClose, onStar, onPalace,
       <div className="d-body">
         {isStar && <StarDetail chart={chart} name={target.star} onPalace={onPalace} />}
         {isInfo && <InfoDetail chart={chart} luck={luck} target={target} onStar={onStar} />}
-        {isPalace && <PalaceReading chart={chart} index={target.palace} onStar={onStar} brief />}
+        {isPalace && <PalaceReading key={`${target.palace}${!!target.why}`} chart={chart} index={target.palace} onStar={onStar} brief why={target.why} />}
       </div>
       {isPalace && (
         <footer>

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { readDecade, readOverview, readPalace, readYear } from '../lib/reading.js'
 import { BRIGHT_LABEL } from '../data/stars.js'
 import { hanhClass } from './ChartGrid.jsx'
+import { PlainPalace } from './Plain.jsx'
+import { AREA } from '../data/plain.js'
 
 const toneClass = { good: 'gold', mid: '', hard: 'red' }
 export const Tone = ({ tone }) => <span className={`tag ${toneClass[tone.key]}`}>{tone.label}</span>
@@ -10,7 +12,8 @@ export function Overview({ chart, onInfo }) {
   const o = readOverview(chart)
   return (
     <section className="wrap read" id="tong-quan">
-      <h2>Tổng quan</h2>
+      <details className="expert">
+      <summary>Tổng quan theo thuật ngữ Tử Vi</summary>
       <div className="over">
         <div className="over-main">
           <h3>{o.headline}</h3>
@@ -28,18 +31,23 @@ export function Overview({ chart, onInfo }) {
           </div>
         </dl>
       </div>
+      </details>
     </section>
   )
 }
 
 const SetLine = ({ s }) => <li><b>{s.stars.join(', ')}</b>: {s.text}</li>
 
-export function PalaceReading({ chart, index, onStar, brief }) {
+export function PalaceReading({ chart, index, onStar, brief, why = false }) {
   const r = readPalace(chart, index)
   const p = r.palace
   return (
     <div className="prose">
       <p className="info">{r.info}</p>
+      <PlainPalace chart={chart} index={index} />
+      <details className="expert" open={why}>
+      <summary>Căn cứ theo các sao trong cung</summary>
+      <div className="prose">
       {r.borrowed && <p>Cung không có chính tinh, nên xét theo chính tinh mượn từ cung {r.opp.name} đối diện, lực nhẹ hơn.</p>}
       {r.main.map((m) => (
         <div className="main-star" key={m.star}>
@@ -70,6 +78,8 @@ export function PalaceReading({ chart, index, onStar, brief }) {
       {r.hoi.length > 0 && <ul>{r.hoi.map((s) => <SetLine key={s.stars[0]} s={s} />)}</ul>}
       {r.giap.map((s) => <p key={s.stars[0]}><b>Giáp {s.stars.join(', ')}</b>: hai cung hai bên kẹp vào, {s.text}</p>)}
       {!brief && <p className="muted">Đại vận qua cung này: {p.ageFrom} đến {p.ageTo} tuổi.</p>}
+      </div>
+      </details>
     </div>
   )
 }
@@ -80,21 +90,21 @@ export function PalaceSection({ chart, index, onIndex, onStar }) {
   const { tone } = readPalace(chart, index)
   return (
     <section className="wrap read" id="cung">
-      <h2>Luận giải 12 cung</h2>
+      <h2>Đủ 12 mặt của cuộc sống</h2>
       <div className="split">
         <nav className="plist" aria-label="Mười hai cung">
           {order.map((x) => {
             const t = readPalace(chart, x.index).tone
             return (
               <button key={x.index} type="button" aria-pressed={x.index === index} onClick={() => onIndex(x.index)}>
-                {x.name}<i className={`dot ${t.key}`} title={t.label} />
+                <span>{x.name}<small>{AREA[x.name]}</small></span><i className={`dot ${t.key}`} title={t.label} />
               </button>
             )
           })}
         </nav>
         <article>
           <header className="art-head"><h3>Cung {p.name} tại {p.canChi}</h3><Tone tone={tone} /></header>
-          <PalaceReading chart={chart} index={index} onStar={onStar} />
+          <PalaceReading key={index} chart={chart} index={index} onStar={onStar} />
         </article>
       </div>
     </section>
@@ -110,7 +120,7 @@ export function LuckSection({ chart, luck, year, minYear, onYear, onPalace }) {
   const maxYear = Math.min(2100, minYear + 120)
   return (
     <section className="wrap read" id="van-han">
-      <h2>Vận hạn</h2>
+      <h2>Vận hạn từng giai đoạn</h2>
       <h3>Đại vận 10 năm</h3>
       <div className="decades" role="group" aria-label="Chọn đại vận">
         {decades.map((p) => (

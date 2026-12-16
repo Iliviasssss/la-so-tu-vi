@@ -8,6 +8,7 @@ import { chartToPng } from '../lib/exportImage.js'
 import ChartGrid, { PalaceBody, PalaceHead, hanhClass } from './ChartGrid.jsx'
 import { Segmented } from './BirthForm.jsx'
 import Drawer from './Drawer.jsx'
+import Plain from './Plain.jsx'
 import { LuckSection, Overview, PalaceSection } from './Reading.jsx'
 
 function useMedia(q) {
@@ -132,6 +133,8 @@ export default function ChartPage({ chart, onEdit }) {
   }, [toast])
 
   const openPalace = (i) => { setSelected(i); setReading(i); setDrawer({ palace: i }) }
+  const openWhy = (i) => { setSelected(i); setReading(i); setDrawer({ palace: i, why: true }) }
+  const goTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   const openStar = (name) => { setSelected(chart.where[name]); setDrawer({ star: name }) }
   const openInfo = (info = 'chu-menh', palace) => { setSelected(palace ?? null); setDrawer({ info, palace }) }
   const closeDrawer = () => { setDrawer(null); setSelected(null) }
@@ -205,17 +208,18 @@ export default function ChartPage({ chart, onEdit }) {
             <p className="lead">{chart.amDuong}, {chart.napMenh}, {chart.cucName}</p>
           </div>
           <div className="actions">
+            <button className="btn cta" type="button" onClick={() => goTo('giai-nghia')}>Đọc giải nghĩa</button>
             <button className="btn" type="button" onClick={onEdit}>Sửa ngày sinh</button>
             <button className="btn" type="button" onClick={share}>Chép link</button>
             <button className="btn" type="button" disabled={!!busy} onClick={() => save('pdf')}>{busy === 'pdf' ? 'Đang tạo...' : 'Tải PDF'}</button>
-            <button className="btn cta" type="button" disabled={!!busy} onClick={() => save('png')}>{busy === 'png' ? 'Đang tạo...' : 'Tải ảnh PNG'}</button>
+            <button className="btn" type="button" disabled={!!busy} onClick={() => save('png')}>{busy === 'png' ? 'Đang tạo...' : 'Tải ảnh'}</button>
           </div>
 
         <div className="tools">
           {mobile && <Segmented label="Kiểu xem" value={view} onChange={setView} options={[['cards', 'Từng cung'], ['grid', 'Lưới 4x4']]} />}
           {(!mobile || view === 'grid') && <Segmented label="Đường nối" value={lines} onChange={setLines} options={[['tam', 'Tam hợp'], ['phi', 'Phi hóa']]} />}
           <label className="check"><input type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} /> Hiện đủ sao</label>
-          <label className="check"><input type="checkbox" checked={showLuu} onChange={(e) => setShowLuu(e.target.checked)} /> Sao lưu {mobile ? '' : 'năm '}{year}</label>
+          <label className="check"><input type="checkbox" checked={showLuu} onChange={(e) => setShowLuu(e.target.checked)} /> Sao lưu {year}</label>
           {mobile && view === 'grid' && (
             <div className="zoom">
               <button type="button" className="btn" aria-label="Thu nhỏ" disabled={zoom === 1} onClick={() => setZoom((z) => Math.max(1, z - 0.5))}>−</button>
@@ -232,9 +236,10 @@ export default function ChartPage({ chart, onEdit }) {
         {!desk && legend}
       </section>
 
-      <Overview chart={chart} onInfo={openInfo} />
+      <Plain chart={chart} year={year} onWhy={openWhy} onAll={() => goTo('cung')} />
       <PalaceSection chart={chart} index={reading} onIndex={setReading} onStar={openStar} />
       <LuckSection chart={chart} luck={luck} year={year} minYear={birthYear} onYear={setYear} onPalace={openPalace} />
+      <Overview chart={chart} onInfo={openInfo} />
 
       {drawer && (
         <Drawer
