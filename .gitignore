@@ -1,0 +1,6 @@
+node_modules
+dist
+.claude
+*.log
+# Chứa ngày giờ sinh thật dùng để đối chiếu, chỉ giữ trên máy
+tests/reference.test.js
