@@ -4,3 +4,5 @@ dist
 *.log
 # Chứa ngày giờ sinh thật dùng để đối chiếu, chỉ giữ trên máy
 tests/reference.test.js
+# Mật khẩu VIP bản thử, chỉ giữ trên máy
+MAT-KHAU-VIP.txt

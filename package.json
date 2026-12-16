@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "mat-khau": "node tools/doi-mat-khau.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",

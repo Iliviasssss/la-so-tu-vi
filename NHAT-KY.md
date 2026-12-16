@@ -4,6 +4,13 @@ Ghi lại những gì đã làm, mới nhất ở trên. Trang web: https://iliv
 
 ## 16/12/2026
 
+### Khóa VIP bản thử
+- Bản miễn phí trở lại như trước khi có phần giải nghĩa: lá số, tổng quan, luận giải 12 cung, vận hạn, lịch.
+- VIP gồm: giải nghĩa bằng lời thường, vận hạn từng tháng, xem hợp tuổi.
+- Nút "Mở khóa VIP" mở ô nhập mật khẩu. Máy đã mở sẽ nhớ, cuối trang có nút "Khóa VIP lại".
+- Mật khẩu nằm trong tệp MAT-KHAU-VIP.txt, chỉ có trên máy. Đổi bằng lệnh `npm run mat-khau -- matkhaumoi` rồi đẩy lên web.
+- Khóa này chỉ để thử. Khi nhận tiền thật phải kiểm tra VIP trên máy chủ.
+
 ### Vận hạn từng tháng
 - Mục mới trong trang lá số: chọn tháng âm lịch, có ngày dương tương ứng.
 - Mỗi tháng cho biết chuyện chính, việc nên làm, nơi dễ có tin tốt, nơi cần để ý, ngày tốt theo tuổi và ngày nên tránh việc lớn.
@@ -42,4 +49,4 @@ Ghi lại những gì đã làm, mới nhất ở trên. Trang web: https://iliv
 ## Việc còn lại
 - Nhờ người giỏi Tử Vi duyệt toàn bộ lời giải nghĩa.
 - Xem thử trên iPhone và iPad thật.
-- Đăng ký VIP: cần máy chủ, tài khoản và thanh toán, chưa bắt đầu.
+- Nạp VIP bằng mã QR: cần máy chủ để xác nhận tiền và giữ nội dung VIP, chưa bắt đầu.

@@ -4,5 +4,6 @@ import '@fontsource/be-vietnam-pro/500.css'
 import '@fontsource/be-vietnam-pro/600.css'
 import './styles.css'
 import App from './App.jsx'
+import { VipProvider } from './components/Vip.jsx'
 
-createRoot(document.getElementById('root')).render(<App />)
+createRoot(document.getElementById('root')).render(<VipProvider><App /></VipProvider>)

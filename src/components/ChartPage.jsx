@@ -10,6 +10,7 @@ import { Segmented } from './BirthForm.jsx'
 import Drawer from './Drawer.jsx'
 import Plain from './Plain.jsx'
 import Months from './Months.jsx'
+import { VipPanel, useVip } from './Vip.jsx'
 import { LuckSection, Overview, PalaceSection } from './Reading.jsx'
 
 function useMedia(q) {
@@ -106,6 +107,7 @@ function Fit({ deps, phone, scale = 1, children }) {
 const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase()
 
 export default function ChartPage({ chart, onEdit }) {
+  const { vip, ask } = useVip()
   const birthYear = chart.birth.lunar.year
   const [year, setYear] = useState(() => {
     const t = new Date()
@@ -209,7 +211,9 @@ export default function ChartPage({ chart, onEdit }) {
             <p className="lead">{chart.amDuong}, {chart.napMenh}, {chart.cucName}</p>
           </div>
           <div className="actions">
-            <button className="btn cta" type="button" onClick={() => goTo('giai-nghia')}>Đọc giải nghĩa</button>
+            {vip
+              ? <button className="btn cta" type="button" onClick={() => goTo('giai-nghia')}>Đọc giải nghĩa</button>
+              : <button className="btn cta" type="button" onClick={ask}>Mở khóa VIP</button>}
             <button className="btn" type="button" onClick={onEdit}>Sửa ngày sinh</button>
             <button className="btn" type="button" onClick={share}>Chép link</button>
             <button className="btn" type="button" disabled={!!busy} onClick={() => save('pdf')}>{busy === 'pdf' ? 'Đang tạo...' : 'Tải PDF'}</button>
@@ -237,11 +241,15 @@ export default function ChartPage({ chart, onEdit }) {
         {!desk && legend}
       </section>
 
+      {vip ? (
+        <>
       <Plain chart={chart} year={year} onWhy={openWhy} onAll={() => goTo('cung')} onMonths={() => goTo('tung-thang')} />
       <Months chart={chart} year={year} minYear={birthYear} onYear={setYear} onWhy={openWhy} />
+        </>
+      ) : <Overview chart={chart} onInfo={openInfo} />}
       <PalaceSection chart={chart} index={reading} onIndex={setReading} onStar={openStar} />
       <LuckSection chart={chart} luck={luck} year={year} minYear={birthYear} onYear={setYear} onPalace={openPalace} />
-      <Overview chart={chart} onInfo={openInfo} />
+      {vip ? <Overview chart={chart} onInfo={openInfo} /> : <VipPanel title="Muốn đọc lá số bằng lời dễ hiểu?" />}
 
       {drawer && (
         <Drawer

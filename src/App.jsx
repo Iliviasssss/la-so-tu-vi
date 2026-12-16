@@ -6,8 +6,10 @@ import DayLeaf from './components/DayLeaf.jsx'
 import ChartPage from './components/ChartPage.jsx'
 import Almanac from './components/Almanac.jsx'
 import Match from './components/Match.jsx'
+import { VipPanel, useVip } from './components/Vip.jsx'
 
 export default function App() {
+  const { vip, lock } = useVip()
   const [route, setRoute] = useState(() => parseHash(location.hash))
   const [lastInput, setLastInput] = useState(route.page === 'la-so' ? route.input : null)
   const [editing, setEditing] = useState(false)
@@ -65,13 +67,15 @@ export default function App() {
           </section>
         )}
         {onChart && !editing && <ChartPage key={location.hash} chart={chart} onEdit={() => { setEditing(true); window.scrollTo(0, 0) }} />}
-        {route.page === 'hop-tuoi' && <Match key={location.hash} a={route.a || lastInput} b={route.b} kind={route.kind} />}
+        {route.page === 'hop-tuoi' && !vip && <VipPanel title="Xem hợp tuổi dành cho VIP" />}
+        {route.page === 'hop-tuoi' && vip && <Match key={location.hash} a={route.a || lastInput} b={route.b} kind={route.kind} />}
         {route.page === 'lich' && <Almanac initial={route.date} chart={chart} />}
       </main>
 
       <footer className="wrap foot">
         <p>Luận giải được ghép tự động từ ý nghĩa truyền thống của các sao, chỉ để tham khảo và chiêm nghiệm. Không thay cho lời khuyên y tế, pháp lý hay tài chính.</p>
         <p>An sao theo phái Việt Nam, âm lịch tính theo múi giờ +7. Tháng nhuận: từ ngày 16 tính sang tháng sau.</p>
+        {vip && <p>VIP đang mở trên máy này. <button type="button" className="link" onClick={lock}>Khóa VIP lại</button></p>}
       </footer>
     </>
   )

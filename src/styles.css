@@ -341,6 +341,11 @@ li::marker { color: var(--line-strong); }
 .luck-art { max-width: 72ch; display: grid; gap: 12px; }
 .luck-art .art-head { margin: 0; }
 .luck-art .art-head h4 { font-size: 1.1rem; }
+.months { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.months li { margin: 0; }
+.months button { width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 7px 10px; border: 0; background: var(--paper); text-align: left; font-size: 14px; }
+.months button:hover { background: #f2f6f7; }
+.months b { grid-column: 1 / 3; font-weight: 600; }
 .year-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0 0 14px; }
 .luck-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 28px; }
 .stepper { display: flex; gap: 6px; }
@@ -476,6 +481,23 @@ li::marker { color: var(--line-strong); }
 .verdict.low { background: var(--red-soft); }
 .verdict.low h2 { color: var(--red); }
 .todo { display: grid; gap: 8px; margin: 0 0 24px; padding-left: 22px; max-width: 68ch; }
+
+/* VIP */
+.perks { display: grid; gap: 12px; list-style: none; padding: 0; margin: 0; }
+.perks li { margin: 0; padding-left: 16px; border-left: 3px solid var(--gold); }
+.perks b { display: block; font-weight: 600; }
+.perks span { color: var(--muted); font-size: 15px; }
+.vip-panel { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 48px; padding: 28px 32px; background: var(--gold-soft); border-radius: 4px; }
+.vip-panel > div { flex: 1 1 340px; }
+.vip-panel h2 { margin-bottom: 18px; padding: 0; border: 0; }
+.vip-panel .cta { min-height: 50px; padding-inline: 32px; }
+.vip-box { width: min(460px, 100% - 32px); padding: 0; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.vip-box::backdrop { background: rgb(23 50 63 / .5); }
+.vip-box form { display: grid; gap: 18px; padding: 26px 28px 28px; }
+.vip-box h2 { font-size: 1.6rem; }
+.vip-box .error { margin-top: -10px; }
+.vip-box .error:empty { display: none; }
+.foot .link { padding: 0; }
 
 @media (max-width: 1100px) {
   .decades { grid-template-columns: repeat(6, minmax(0, 1fr)); }
