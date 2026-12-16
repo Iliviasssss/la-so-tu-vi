@@ -4,6 +4,12 @@ Ghi lại những gì đã làm, mới nhất ở trên. Trang web: https://iliv
 
 ## 16/12/2026
 
+### Chuẩn bị cho người ngoài dùng thử
+- Phần miễn phí có thêm tóm tắt dễ hiểu: tính cách, điểm mạnh, ba điều đáng nhớ và năm đang xem. Lời khuyên chi tiết vẫn ở VIP.
+- Ảnh và PDF tải về có tên web ở dưới. Khi có tên miền riêng, đổi trong `src/data/site.js` và `index.html`.
+- Gửi link qua Zalo, Facebook có ảnh xem trước. Ảnh gốc ở `tools/anh-xem-truoc.html`.
+- Bỏ phần điểm mạnh bị lặp ở Tổng quan. Lá số trẻ em có lời riêng cho ba điều đáng nhớ.
+
 ### Đổi mật khẩu VIP
 - Đã đổi mật khẩu, máy mở khóa trước đó cần nhập lại.
 

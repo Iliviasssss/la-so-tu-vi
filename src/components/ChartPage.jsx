@@ -8,7 +8,8 @@ import { chartToPng } from '../lib/exportImage.js'
 import ChartGrid, { PalaceBody, PalaceHead, hanhClass } from './ChartGrid.jsx'
 import { Segmented } from './BirthForm.jsx'
 import Drawer from './Drawer.jsx'
-import Plain from './Plain.jsx'
+import { SITE } from '../data/site.js'
+import Plain, { Summary } from './Plain.jsx'
 import Months from './Months.jsx'
 import { VipPanel, useVip } from './Vip.jsx'
 import { LuckSection, Overview, PalaceSection } from './Reading.jsx'
@@ -246,10 +247,15 @@ export default function ChartPage({ chart, onEdit }) {
       <Plain chart={chart} year={year} onWhy={openWhy} onAll={() => goTo('cung')} onMonths={() => goTo('tung-thang')} />
       <Months chart={chart} year={year} minYear={birthYear} onYear={setYear} onWhy={openWhy} />
         </>
-      ) : <Overview chart={chart} onInfo={openInfo} />}
+      ) : (
+        <>
+          <Summary chart={chart} year={year} />
+          <Overview chart={chart} onInfo={openInfo} />
+        </>
+      )}
       <PalaceSection chart={chart} index={reading} onIndex={setReading} onStar={openStar} />
       <LuckSection chart={chart} luck={luck} year={year} minYear={birthYear} onYear={setYear} onPalace={openPalace} />
-      {vip ? <Overview chart={chart} onInfo={openInfo} /> : <VipPanel title="Muốn đọc lá số bằng lời dễ hiểu?" />}
+      {vip ? <Overview chart={chart} onInfo={openInfo} /> : <VipPanel title="Đọc kỹ hơn với VIP" />}
 
       {drawer && (
         <Drawer
@@ -266,7 +272,9 @@ export default function ChartPage({ chart, onEdit }) {
 
       {busy && (
         <div className="offscreen" aria-hidden="true">
-          <div ref={exportRef} className="export"><ChartGrid chart={chart} luck={luck} full={full} showLuu={showLuu} /></div>
+          <div ref={exportRef} className="export"><ChartGrid chart={chart} luck={luck} full={full} showLuu={showLuu} />
+            <p className="brand-line"><b>{SITE.name}</b><span>Xem miễn phí tại {SITE.url}</span></p>
+          </div>
         </div>
       )}
       <div className="toast" role="status">{toast && <span>{toast}</span>}</div>

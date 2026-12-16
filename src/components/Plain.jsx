@@ -1,5 +1,6 @@
 import { list, plainPalace, readPlain } from '../lib/plain.js'
 import { Tone } from './Reading.jsx'
+import { useVip } from './Vip.jsx'
 
 const cap = (s) => s[0].toUpperCase() + s.slice(1)
 
@@ -24,6 +25,58 @@ export function PlainPalace({ chart, index }) {
   )
 }
 
+function Self({ self, tips }) {
+  return (
+    <div className="self">
+      <div>
+        <h3>{self.title}</h3>
+        <p className="say">{self.lines.join(' ')}</p>
+        <p>{self.life.join(' ')}</p>
+        {tips && <div className="tip"><b>Điều giúp bạn đi xa hơn</b>{self.tips.map((t) => <p key={t}>{t}</p>)}</div>}
+      </div>
+      <div className="traits">
+        <div><h4>Điểm mạnh</h4><ul>{self.good.map((s) => <li key={s}>{s}</li>)}</ul></div>
+        <div><h4>Điểm cần lưu ý</h4><ul>{self.weak.map((s) => <li key={s}>{s}</li>)}</ul></div>
+      </div>
+    </div>
+  )
+}
+
+function Keys({ keys }) {
+  return (
+    <div className="keys">
+      {keys.map((k) => (
+        <div key={k.title} className={k.kind}>
+          <span>{k.title}</span>
+          <b>{cap(k.area)}</b>
+          <p>{k.text}</p>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+// Phần miễn phí: biết mình là người thế nào và điều đáng nhớ. Lời khuyên từng mặt nằm trong VIP
+export function Summary({ chart, year }) {
+  const { ask } = useVip()
+  const r = readPlain(chart, year)
+  const y = r.year
+  return (
+    <section className="wrap read plain" id="tom-tat">
+      <h2>Lá số này nói gì về {chart.input.name || 'bạn'}?</h2>
+      <Self self={r.self} />
+      <h3>Ba điều đáng nhớ nhất</h3>
+      <Keys keys={r.keys} />
+      <h3 className="with-tag">Năm {y.year} của bạn: {y.area} <Tone tone={y.tone} /></h3>
+      <p>{y.text.join(' ')}</p>
+      <div className="more">
+        <p><b>Muốn biết nên làm gì tiếp theo?</b> VIP có lời khuyên về {list(r.topics.map((t) => t.title.toLowerCase()))}, và từng tháng trong năm.</p>
+        <button type="button" className="btn" onClick={ask}>Đọc tiếp với VIP</button>
+      </div>
+    </section>
+  )
+}
+
 export default function Plain({ chart, year, onWhy, onAll, onMonths }) {
   const r = readPlain(chart, year)
   const { self, stage, year: y } = r
@@ -32,29 +85,10 @@ export default function Plain({ chart, year, onWhy, onAll, onMonths }) {
     <section className="wrap read plain" id="giai-nghia">
       <h2>Lá số này nói gì về {chart.input.name || 'bạn'}?</h2>
 
-      <div className="self">
-        <div>
-          <h3>{self.title}</h3>
-          <p className="say">{self.lines.join(' ')}</p>
-          <p>{self.life.join(' ')}</p>
-          <div className="tip"><b>Điều giúp bạn đi xa hơn</b>{self.tips.map((t) => <p key={t}>{t}</p>)}</div>
-        </div>
-        <div className="traits">
-          <div><h4>Điểm mạnh</h4><ul>{self.good.map((s) => <li key={s}>{s}</li>)}</ul></div>
-          <div><h4>Điểm cần lưu ý</h4><ul>{self.weak.map((s) => <li key={s}>{s}</li>)}</ul></div>
-        </div>
-      </div>
+      <Self self={self} tips />
 
       <h3>Ba điều đáng nhớ nhất</h3>
-      <div className="keys">
-        {r.keys.map((k) => (
-          <div key={k.title} className={k.kind}>
-            <span>{k.title}</span>
-            <b>{cap(k.area)}</b>
-            <p>{k.text}</p>
-          </div>
-        ))}
-      </div>
+      <Keys keys={r.keys} />
 
       <h3>Từng mặt trong cuộc sống</h3>
       <div className="topics">

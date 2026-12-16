@@ -32,3 +32,11 @@ it('lời giải nghĩa không có chỗ trống và không lẫn thuật ngữ'
 it('mỗi chính tinh đều có điều cần giữ về sức khỏe', () => {
   for (const [s, t] of Object.entries(MAJOR_AT)) expect(t[7], s).toMatch(/Chú ý [^.]+\./)
 })
+
+it('lá số trẻ em không nói chuyện nhà đất, hôn nhân, làm ăn', () => {
+  for (let n = 0; n < 200; n++) {
+    const r = readPlain(buildChart({ gender: n % 2 ? 'nu' : 'nam', calendar: 'solar', day: 1 + (n % 28), month: 1 + (n % 12), year: 2010 + (n % 15), leap: false, hour: n % 13 }), 2026)
+    expect(r.child).toBe(true)
+    expect(JSON.stringify([r.keys, r.year])).not.toMatch(/nhà đất|[Nn]hà đất|hôn nhân|người thương|kiếm tiền|cộng tác|làm ăn/)
+  }
+})

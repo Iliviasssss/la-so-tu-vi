@@ -4,7 +4,7 @@ import { isChild, monthTones } from './months.js'
 import { palaceScore, palaceTone } from './reading.js'
 import { MAJOR_AT } from '../data/palaceReadings.js'
 import { MAJOR_PROFILE } from '../data/stars.js'
-import { ADVICE, AREA, CHILD_AREA, CHILD_FOCUS, FOCUS_AT, LUCK_AT, PLAIN_AT, PLAIN_BORROWED, PLAIN_SELF, STAGE_TONE, TONE_LINE, TOPIC_STAR, YEAR_TONE } from '../data/plain.js'
+import { ADVICE, AREA, CHILD_AREA, CHILD_FOCUS, CHILD_LUCK, FOCUS_AT, LUCK_AT, PLAIN_AT, PLAIN_BORROWED, PLAIN_SELF, STAGE_TONE, TONE_LINE, TOPIC_STAR, YEAR_TONE } from '../data/plain.js'
 
 const LEVEL = { good: 0, mid: 1, hard: 2 }
 const RANK = 'MVĐBH'
@@ -79,15 +79,16 @@ export function readPlain(chart, year) {
 
   const child = isChild(chart, year)
   const area = child ? { ...AREA, ...CHILD_AREA } : AREA
+  const luckAt = child ? { ...LUCK_AT, ...CHILD_LUCK } : LUCK_AT
   const focus = child ? { ...FOCUS_AT, ...CHILD_FOCUS } : FOCUS_AT
 
   return {
     child,
     self: self(chart),
     keys: [
-      { title: 'Nơi dễ có lợi nhất', area: AREA[loc.name], text: LUCK_AT[loc.name][0], index: loc.index, kind: 'good' },
-      { title: 'Mặt mạnh nhất', area: AREA[best.name], text: TONE_LINE[best.name][LEVEL[palaceTone(chart, best.index).key]], index: best.index, kind: 'good' },
-      { title: 'Nơi cần để tâm nhất', area: AREA[ky.name], text: LUCK_AT[ky.name][1], index: ky.index, kind: 'hard' },
+      { title: 'Nơi dễ có lợi nhất', area: area[loc.name], text: luckAt[loc.name][0], index: loc.index, kind: 'good' },
+      { title: 'Mặt mạnh nhất', area: area[best.name], text: child ? luckAt[best.name][0] : TONE_LINE[best.name][LEVEL[palaceTone(chart, best.index).key]], index: best.index, kind: 'good' },
+      { title: 'Nơi cần để tâm nhất', area: area[ky.name], text: luckAt[ky.name][1], index: ky.index, kind: 'hard' },
     ],
     topics: (child ? CHILD : ADULT).map(([name, title]) => ({ title, ...plainPalace(chart, palaceOf(chart, name).index) })),
     stage: stage && {

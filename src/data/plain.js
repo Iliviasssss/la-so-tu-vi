@@ -176,3 +176,14 @@ export const CHILD_FOCUS = {
   'Phu Thê': ['Tình bạn thân trở nên quan trọng.', 'Học cách lắng nghe và nói điều mình nghĩ.'],
   'Huynh Đệ': ['Anh chị em và bạn thân ở bên bạn nhiều hơn.', 'Chia sẻ việc nhà và giúp nhau học.'],
 }
+export const CHILD_LUCK = {
+  'Phụ Mẫu': ['Cha mẹ, thầy cô là người mở đường cho bạn.', 'Dễ hiểu lầm với cha mẹ, thầy cô. Nên nói ra điều mình nghĩ.'],
+  'Điền Trạch': ['Nhà là nơi bạn được nâng đỡ nhiều nhất.', 'Nếp sinh hoạt ở nhà dễ xáo trộn. Giữ giờ giấc đều sẽ dễ chịu hơn.'],
+  'Quan Lộc': ['Việc học là nơi mang lại nhiều cơ hội nhất cho bạn.', 'Việc học dễ gặp áp lực. Nên học đều và nhờ giúp sớm.'],
+  'Nô Bộc': ['Bạn bè tốt mang đến nhiều điều hay cho bạn.', 'Dễ buồn vì bạn bè. Nên chọn bạn và đừng cả nể.'],
+  'Thiên Di': ['Đi chơi xa, gặp người mới giúp bạn lớn lên nhiều.', 'Ra ngoài dễ gặp chuyện không đâu. Đi đâu cũng nên báo cha mẹ.'],
+  'Tật Ách': ['Bạn hồi phục nhanh và có người chăm sóc chu đáo.', 'Sức khỏe cần được để ý. Ăn ngủ đúng giờ và vận động mỗi ngày.'],
+  'Tài Bạch': ['Bạn có duyên với tiền, tập để dành sớm rất có lợi.', 'Dễ tiêu tiền theo ý thích. Nên chờ vài ngày rồi hãy mua.'],
+  'Tử Tức': ['Năng khiếu và sở thích là thế mạnh của bạn.', 'Dễ nản khi tự làm điều gì đó. Cần được động viên để theo tới cùng.'],
+  'Phu Thê': ['Bạn thân mang lại cho bạn nhiều niềm vui.', 'Dễ giận bạn thân vì chuyện nhỏ. Nên nói rõ thay vì im lặng.'],
+}

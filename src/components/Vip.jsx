@@ -6,7 +6,7 @@ const Ctx = createContext({ vip: false, ask: () => {}, lock: () => {} })
 export const useVip = () => useContext(Ctx)
 
 const PERKS = [
-  ['Giải nghĩa lá số bằng lời dễ hiểu', 'Tính cách, công việc, tiền bạc, tình cảm, kèm việc nên làm và nên tránh.'],
+  ['Lời khuyên cho từng mặt cuộc sống', 'Công việc, tiền bạc, tình cảm, sức khỏe: nên làm gì, tránh gì, giải thích bằng lời dễ hiểu.'],
   ['Vận hạn từng tháng', 'Chuyện chính của mỗi tháng và ngày tốt theo tuổi.'],
   ['Xem hợp tuổi', 'Vợ chồng, làm ăn chung, gia đình và bạn bè.'],
 ]

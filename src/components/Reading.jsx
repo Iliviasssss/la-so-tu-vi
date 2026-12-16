@@ -17,10 +17,6 @@ export function Overview({ chart, onInfo }) {
         <div className="over-main">
           <h3>{o.headline}</h3>
           <p>{o.core}</p>
-          <div className="two">
-            <div><h4>Điểm mạnh</h4><ul>{o.strengths.map((s) => <li key={s}>{s}</li>)}</ul></div>
-            <div><h4>Điểm cần lưu ý</h4><ul>{o.weaknesses.map((s) => <li key={s}>{s}</li>)}</ul></div>
-          </div>
         </div>
         <dl className="facts">
           {o.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
