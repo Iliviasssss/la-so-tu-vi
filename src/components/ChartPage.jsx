@@ -56,7 +56,12 @@ function Cards({ chart, luck, full, showLuu, onPalace, onStar, onInfo }) {
 // Đặt trọn lá số vào màn hình với cỡ chữ lớn nhất còn vừa.
 // Dùng transform thay cho zoom: Safari trên iPhone không thu chữ theo zoom nên chữ đè lên nhau.
 const overflows = (el) => el.scrollWidth > el.clientWidth + 1
-function Fit({ deps, phone, scale = 1, children }) {
+// desk: máy tính, lá số dáng đứng ở giữa, rộng không quá chiều cao.
+// Chỉ khi màn hình quá thấp làm chữ khó đọc mới nới rộng thêm.
+const SIDE = 254 // cột bên phải và khoảng cách
+const GOOD = 0.96 // chữ sao khoảng 12px, đủ lớn nên không cần rộng thêm
+const READABLE = 0.74 // chữ sao khoảng 9px
+function Fit({ deps, phone, desk, scale = 1, children }) {
   const outer = useRef(null)
   useLayoutEffect(() => {
     const box = outer.current
@@ -64,20 +69,39 @@ function Fit({ deps, phone, scale = 1, children }) {
     const inner = sizer.firstElementChild
     let lastWidth = 0
     const run = () => {
-      const width = box.clientWidth
-      lastWidth = width
+      const avail = desk ? box.parentElement.clientWidth - SIDE : box.clientWidth
+      lastWidth = box.clientWidth
       const room = phone
         ? Math.max(480, innerHeight * 0.92)
         : Math.max(420, innerHeight - (box.getBoundingClientRect().top + scrollY) - 12)
-      const min = phone ? 0.3 : 0.5
-      inner.style.height = 'auto'
-      let z = phone ? 1 : 1.35
-      for (; ; z = Math.max(min, z * 0.98)) {
+      const layout = (width, z) => {
         inner.style.width = `${width / z}px`
         box.classList.toggle('narrow', width / z < 1240)
-        if (z === min) break
-        if (inner.offsetHeight * z <= room && ![...inner.querySelectorAll('.cell, .minors > div, .center-in')].some(overflows)) break
+        box.classList.toggle('roomy', width / z >= 900 && width / z < 1240)
       }
+      const fits = (width, z) => {
+        layout(width, z)
+        return inner.offsetHeight * z <= room && ![...inner.querySelectorAll('.cell, .minors > div, .center-in')].some(overflows)
+      }
+      const largest = (width, min, max) => {
+        let z = max
+        while (z > min && !fits(width, z)) z = Math.max(min, z * 0.98)
+        return z
+      }
+      inner.style.height = 'auto'
+      let width = avail
+      let z = 0
+      if (desk) {
+        for (let w = Math.min(avail, room * 0.8); ; w = Math.min(avail, w + 40)) {
+          if (w > room && z >= READABLE) break
+          const k = largest(w, Math.max(0.5, z), 1.2)
+          if (k > z * 1.015) { z = k; width = w }
+          if (z >= GOOD || w >= avail) break
+        }
+      } else {
+        z = largest(width, phone ? 0.3 : 0.5, phone ? 1 : 1.35)
+      }
+      layout(width, z)
       if (!phone && inner.offsetHeight * z <= room) inner.style.height = `${room / z}px`
       inner.style.transform = `scale(${z * scale})`
       sizer.style.width = `${width * scale}px`
@@ -90,7 +114,7 @@ function Fit({ deps, phone, scale = 1, children }) {
     const onResize = () => { if (!phone || box.clientWidth !== lastWidth) run() }
     addEventListener('resize', onResize)
     return () => { live = false; removeEventListener('resize', onResize) }
-  }, [...deps, phone, scale])
+  }, [...deps, phone, desk, scale])
   return <div className={`fit${phone ? ' phone' : ''}`} ref={outer}><div className="fit-size"><div className="fit-in">{children}</div></div></div>
 }
 
@@ -103,7 +127,6 @@ export default function ChartPage({ chart, onEdit }) {
     return Math.max(birthYear, solarToLunar(t.getDate(), t.getMonth() + 1, t.getFullYear()).year)
   })
   const luck = useMemo(() => yearLuck(chart, year), [chart, year])
-  // Máy tính giữ lá số cỡ chuẩn ở giữa trang. Chỉ điện thoại và máy tính bảng mới chỉnh cỡ theo màn hình.
   const mobile = useMedia('(max-width: 719px), (max-width: 899px) and (not (pointer: coarse))')
   const coarse = useMedia('(pointer: coarse)')
   const [view, setView] = useState('cards')
@@ -180,7 +203,7 @@ export default function ChartPage({ chart, onEdit }) {
 
   return (
     <>
-      <section className={`wrap chart-sec${mobile ? ' phone' : coarse ? ' tablet' : ''}`}>
+      <section className={`wrap chart-sec${mobile ? ' phone' : coarse ? ' tablet' : ' desk'}`}>
         <div className="chart-bar">
           <div className="chart-title">
             <h1 title={chart.input.name || undefined}>{chart.input.name ? `Lá số của ${chart.input.name}` : 'Lá số của bạn'}</h1>
@@ -209,8 +232,7 @@ export default function ChartPage({ chart, onEdit }) {
 
         {mobile && view === 'cards' && <Cards chart={chart} luck={luck} full={full} showLuu={showLuu} onPalace={openPalace} onStar={openStar} onInfo={openInfo} />}
         {mobile && view === 'grid' && <Fit phone scale={zoom} deps={[chart, luck, full, showLuu]}><ChartGrid {...gridProps} /></Fit>}
-        {!mobile && coarse && <Fit deps={[chart, luck, full, showLuu]}><ChartGrid {...gridProps} hovered={hovered} onHover={setHovered} /></Fit>}
-        {!mobile && !coarse && <ChartGrid {...gridProps} hovered={hovered} onHover={setHovered} />}
+        {!mobile && <Fit desk={!coarse} deps={[chart, luck, full, showLuu]}><ChartGrid {...gridProps} hovered={hovered} onHover={setHovered} /></Fit>}
 
         <div className="legend">
           <button type="button" className="btn" onClick={() => openInfo()}>Giải thích các mục trên lá số</button>

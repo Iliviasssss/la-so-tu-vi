@@ -185,6 +185,21 @@ i.hoa.fly { background: var(--paper); color: var(--h); outline: 0; box-shadow: i
 .facts .link { padding: 0; }
 
 /* Lá số gọn trong một màn hình */
+/* Máy tính: lá số gọn ở giữa, thông tin và nút ở cột bên phải */
+.top:has(+ main .desk) .top-in { min-height: 46px; }
+.wrap.chart-sec.desk { width: min(1500px, 100% - 32px); padding-top: 10px; display: grid; grid-template-columns: auto 232px; grid-template-rows: auto 1fr; justify-content: center; align-items: start; column-gap: 22px; }
+.desk .fit { grid-area: 1 / 1 / 3 / 2; }
+.desk .chart-bar { grid-area: 1 / 2; flex-flow: column; align-items: stretch; gap: 14px; margin: 0; font-size: 15px; }
+.desk .chart-title h1 { font-size: 1.45rem; overflow-wrap: anywhere; }
+.desk .chart-title .lead { font-size: 14px; line-height: 1.5; margin-top: 4px; }
+.desk .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.desk .chart-bar .btn { min-height: 38px; padding: 4px 6px; font-size: 14px; }
+.desk .tools { flex: none; flex-flow: column; align-items: stretch; gap: 4px; }
+.desk .chart-bar .seg { min-height: 38px; margin-bottom: 4px; }
+.desk .chart-bar .seg button { min-height: 36px; padding: 4px 8px; }
+.desk .check { min-height: 32px; }
+.desk .legend { grid-area: 2 / 2; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); gap: 6px 12px; font-size: 13px; line-height: 1.5; }
+.desk .legend .btn { width: 100%; font-size: 14px; white-space: normal; }
 @media (max-width: 719px), (pointer: coarse) { .top-in { min-height: 46px; } }
 .wrap.chart-sec.tablet { width: min(1900px, 100% - 24px); padding-top: 8px; }
 .tablet .chart-bar { align-items: center; gap: 6px 18px; margin-bottom: 8px; font-size: 14px; }
@@ -257,6 +272,13 @@ i.hoa.fly { background: var(--paper); color: var(--h); outline: 0; box-shadow: i
 .fit .pillars em { font-size: 14px; line-height: 1.4; }
 .fit .center dl { grid-template-columns: 1fr 1fr; gap: 1px 28px; font-size: 13px; }
 .fit .center dl div:nth-child(4) { grid-column: 1 / 3; grid-row: 5; }
+
+/* Máy tính: xếp sát dòng để chữ lớn hơn, chính tinh lên cùng hàng với hành của cung */
+.desk .fit.narrow .minors .star, .desk .fit.narrow .minors .luu { line-height: 1.29; }
+.desk .fit.narrow .star.major { font-size: 15px; line-height: 1.3; }
+.desk .fit.narrow .p-foot { line-height: 1.28; }
+.desk .fit.narrow .cell { padding-block: 3px; }
+.desk .fit.roomy .p-head:not(:has(.tag)) + .majors { margin-top: -18px; padding-inline: 36px; }
 
 /* Xem từng cung trên điện thoại */
 .chips { position: relative; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 10px; }
