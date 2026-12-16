@@ -22,7 +22,7 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { scroll-padding-top: 16px; }
+html { scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); }
 h1, h2, h3, h4, p, ul, dl, dd { margin: 0; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; text-wrap: balance; color: #17323f; }
@@ -189,18 +189,27 @@ i.hoa.fly { background: var(--paper); color: var(--h); outline: 0; box-shadow: i
   .chart-bar .check { min-height: 34px; gap: 6px; }
 }
 @media (max-width: 719px) {
-  .chart-sec { padding-top: 12px; }
-  .chart-bar { gap: 8px; margin-bottom: 8px; }
-  .chart-title h1 { font-size: 1.5rem; }
-  .chart-title .lead { font-size: 14px; }
+  .top-in { min-height: 46px; }
+  .chart-sec { padding-top: 8px; }
+  .chart-bar { gap: 6px; margin-bottom: 6px; }
+  .chart-title h1 { font-size: 1.25rem; }
+  .chart-title .lead { font-size: 13px; line-height: 1.4; }
   .chart-bar .tools { gap: 4px 8px; font-size: 13px; }
-  .chart-bar .btn { min-height: 40px; padding: 4px 2px; font-size: 12.5px; }
-  .chart-bar .seg { min-height: 38px; }
-  .chart-bar .seg button { min-height: 36px; padding: 4px 10px; }
+  .chart-bar .btn { min-height: 36px; padding: 4px 2px; font-size: 12.5px; }
+  .chart-bar .seg { min-height: 36px; }
+  .chart-bar .seg button { min-height: 34px; padding: 4px 10px; }
   .chart-bar .check { min-height: 36px; gap: 5px; }
   .zoom .btn { width: 36px; min-height: 36px; }
 }
-.fit { overflow: clip; }
+.fit { overflow: hidden; }
+.fit.phone { margin-inline: -12px; overflow: auto; max-height: 92vh; max-height: 92svh; }
+.fit .minors .star:has(.hoa) { white-space: normal; }
+.fit.phone .marks { flex-wrap: wrap; }
+.fit.phone .p-head, .fit.phone .p-foot { column-gap: 2px; }
+.fit.phone .cell { padding-inline: 4px; }
+.fit-size { position: relative; overflow: hidden; }
+.fit-in { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.fit .star.major { white-space: nowrap; }
 .fit .grid { height: 100%; grid-template-rows: repeat(4, auto); }
 .fit .cell { padding: 4px 8px; }
 .fit:not(.narrow) .p-head { display: flex; gap: 6px; }
@@ -258,7 +267,6 @@ i.hoa.fly { background: var(--paper); color: var(--h); outline: 0; box-shadow: i
 .slide .majors { margin: 12px 0; }
 .slide .p-foot { font-size: 14px; }
 .slide .luu { font-size: 15px; line-height: 1.8; }
-.pan { overflow: auto; max-height: 78vh; border: 1px solid var(--line); }
 .zoom { display: flex; gap: 6px; }
 .zoom .btn { width: 42px; padding: 0; font-size: 20px; }
 

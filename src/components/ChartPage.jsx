@@ -51,34 +51,45 @@ function Cards({ chart, luck, full, showLuu, onPalace, onStar }) {
   )
 }
 
-// Đặt trọn lá số trong phần màn hình còn lại, với cỡ chữ lớn nhất còn vừa
-const FIT_MAX = 1.35
-const FIT_MIN = 0.6
-function Fit({ deps, children }) {
+// Đặt trọn lá số vào màn hình với cỡ chữ lớn nhất còn vừa.
+// Dùng transform thay cho zoom: Safari trên iPhone không thu chữ theo zoom nên chữ đè lên nhau.
+const overflows = (el) => el.scrollWidth > el.clientWidth + 1
+function Fit({ deps, phone, scale = 1, children }) {
   const outer = useRef(null)
   useLayoutEffect(() => {
     const box = outer.current
-    const inner = box.firstElementChild
+    const sizer = box.firstElementChild
+    const inner = sizer.firstElementChild
+    let lastWidth = 0
     const run = () => {
-      const room = Math.max(420, innerHeight - (box.getBoundingClientRect().top + scrollY) - 12)
       const width = box.clientWidth
+      lastWidth = width
+      const room = phone
+        ? Math.max(480, innerHeight * 0.92)
+        : Math.max(420, innerHeight - (box.getBoundingClientRect().top + scrollY) - 12)
+      const min = phone ? 0.3 : 0.5
       inner.style.height = 'auto'
-      let z = FIT_MAX
-      for (; z > FIT_MIN; z -= 0.025) {
-        inner.style.zoom = z
+      let z = phone ? 1 : 1.35
+      for (; ; z = Math.max(min, z * 0.98)) {
         inner.style.width = `${width / z}px`
         box.classList.toggle('narrow', width / z < 1240)
-        if (box.offsetHeight <= room) break
+        if (z === min) break
+        if (inner.offsetHeight * z <= room && ![...inner.querySelectorAll('.cell, .minors > div, .center-in')].some(overflows)) break
       }
-      if (box.offsetHeight <= room) inner.style.height = `${room / z}px`
+      if (!phone && inner.offsetHeight * z <= room) inner.style.height = `${room / z}px`
+      inner.style.transform = `scale(${z * scale})`
+      sizer.style.width = `${width * scale}px`
+      sizer.style.height = `${inner.offsetHeight * z * scale}px`
     }
     run()
     let live = true
     document.fonts.ready.then(() => live && run())
-    addEventListener('resize', run)
-    return () => { live = false; removeEventListener('resize', run) }
-  }, deps)
-  return <div className="fit" ref={outer}><div className="fit-in">{children}</div></div>
+    // Trên điện thoại, thanh địa chỉ ẩn hiện cũng báo resize nên chỉ tính lại khi bề ngang đổi
+    const onResize = () => { if (!phone || box.clientWidth !== lastWidth) run() }
+    addEventListener('resize', onResize)
+    return () => { live = false; removeEventListener('resize', onResize) }
+  }, [...deps, phone, scale])
+  return <div className={`fit${phone ? ' phone' : ''}`} ref={outer}><div className="fit-size"><div className="fit-in">{children}</div></div></div>
 }
 
 const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase()
@@ -92,7 +103,7 @@ export default function ChartPage({ chart, onEdit }) {
   const luck = useMemo(() => yearLuck(chart, year), [chart, year])
   const mobile = useMedia('(max-width: 719px)')
   const [view, setView] = useState('cards')
-  const [zoom, setZoom] = useState(() => Math.min(1, (innerWidth - 34) / 1000)) // vừa bề ngang điện thoại
+  const [zoom, setZoom] = useState(1) // 1 là vừa bề ngang điện thoại
   const [lines, setLines] = useState('tam')
   const [full, setFull] = useState(true)
   const [showLuu, setShowLuu] = useState(true)
@@ -183,18 +194,18 @@ export default function ChartPage({ chart, onEdit }) {
           {mobile && <Segmented label="Kiểu xem" value={view} onChange={setView} options={[['cards', 'Từng cung'], ['grid', 'Lưới 4x4']]} />}
           {(!mobile || view === 'grid') && <Segmented label="Đường nối" value={lines} onChange={setLines} options={[['tam', 'Tam hợp'], ['phi', 'Phi hóa']]} />}
           <label className="check"><input type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} /> Hiện đủ sao</label>
-          <label className="check"><input type="checkbox" checked={showLuu} onChange={(e) => setShowLuu(e.target.checked)} /> Sao lưu năm {year}</label>
+          <label className="check"><input type="checkbox" checked={showLuu} onChange={(e) => setShowLuu(e.target.checked)} /> Sao lưu {mobile ? '' : 'năm '}{year}</label>
           {mobile && view === 'grid' && (
             <div className="zoom">
-              <button type="button" className="btn" aria-label="Thu nhỏ" onClick={() => setZoom((z) => Math.max(0.3, z - 0.15))}>−</button>
-              <button type="button" className="btn" aria-label="Phóng to" onClick={() => setZoom((z) => Math.min(1.25, z + 0.15))}>+</button>
+              <button type="button" className="btn" aria-label="Thu nhỏ" disabled={zoom === 1} onClick={() => setZoom((z) => Math.max(1, z - 0.5))}>−</button>
+              <button type="button" className="btn" aria-label="Phóng to" disabled={zoom === 3} onClick={() => setZoom((z) => Math.min(3, z + 0.5))}>+</button>
             </div>
           )}
         </div>
         </div>
 
         {mobile && view === 'cards' && <Cards chart={chart} luck={luck} full={full} showLuu={showLuu} onPalace={openPalace} onStar={openStar} />}
-        {mobile && view === 'grid' && <div className="pan"><div style={{ width: 1000, zoom }}><ChartGrid {...gridProps} /></div></div>}
+        {mobile && view === 'grid' && <Fit phone scale={zoom} deps={[chart, luck, full, showLuu]}><ChartGrid {...gridProps} /></Fit>}
         {!mobile && <Fit deps={[chart, luck, full, showLuu]}><ChartGrid {...gridProps} hovered={hovered} onHover={setHovered} /></Fit>}
 
         <div className="legend">
