@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { mod } from '../lib/canchi.js'
 import { yearLuck } from '../lib/chart.js'
@@ -51,6 +51,36 @@ function Cards({ chart, luck, full, showLuu, onPalace, onStar }) {
   )
 }
 
+// Đặt trọn lá số trong phần màn hình còn lại, với cỡ chữ lớn nhất còn vừa
+const FIT_MAX = 1.35
+const FIT_MIN = 0.6
+function Fit({ deps, children }) {
+  const outer = useRef(null)
+  useLayoutEffect(() => {
+    const box = outer.current
+    const inner = box.firstElementChild
+    const run = () => {
+      const room = Math.max(420, innerHeight - (box.getBoundingClientRect().top + scrollY) - 12)
+      const width = box.clientWidth
+      inner.style.height = 'auto'
+      let z = FIT_MAX
+      for (; z > FIT_MIN; z -= 0.025) {
+        inner.style.zoom = z
+        inner.style.width = `${width / z}px`
+        box.classList.toggle('narrow', width / z < 1240)
+        if (box.offsetHeight <= room) break
+      }
+      if (box.offsetHeight <= room) inner.style.height = `${room / z}px`
+    }
+    run()
+    let live = true
+    document.fonts.ready.then(() => live && run())
+    addEventListener('resize', run)
+    return () => { live = false; removeEventListener('resize', run) }
+  }, deps)
+  return <div className="fit" ref={outer}><div className="fit-in">{children}</div></div>
+}
+
 const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase()
 
 export default function ChartPage({ chart, onEdit }) {
@@ -60,9 +90,9 @@ export default function ChartPage({ chart, onEdit }) {
     return Math.max(birthYear, solarToLunar(t.getDate(), t.getMonth() + 1, t.getFullYear()).year)
   })
   const luck = useMemo(() => yearLuck(chart, year), [chart, year])
-  const mobile = useMedia('(max-width: 899px)')
+  const mobile = useMedia('(max-width: 719px)')
   const [view, setView] = useState('cards')
-  const [zoom, setZoom] = useState(0.5)
+  const [zoom, setZoom] = useState(() => Math.min(1, (innerWidth - 34) / 1000)) // vừa bề ngang điện thoại
   const [lines, setLines] = useState('tam')
   const [full, setFull] = useState(true)
   const [showLuu, setShowLuu] = useState(true)
@@ -137,9 +167,9 @@ export default function ChartPage({ chart, onEdit }) {
   return (
     <>
       <section className="wrap chart-sec">
-        <div className="chart-head">
-          <div>
-            <h1>{chart.input.name ? `Lá số của ${chart.input.name}` : 'Lá số của bạn'}</h1>
+        <div className="chart-bar">
+          <div className="chart-title">
+            <h1 title={chart.input.name || undefined}>{chart.input.name ? `Lá số của ${chart.input.name}` : 'Lá số của bạn'}</h1>
             <p className="lead">{chart.amDuong}, {chart.napMenh}, {chart.cucName}</p>
           </div>
           <div className="actions">
@@ -148,7 +178,6 @@ export default function ChartPage({ chart, onEdit }) {
             <button className="btn" type="button" disabled={!!busy} onClick={() => save('pdf')}>{busy === 'pdf' ? 'Đang tạo...' : 'Tải PDF'}</button>
             <button className="btn cta" type="button" disabled={!!busy} onClick={() => save('png')}>{busy === 'png' ? 'Đang tạo...' : 'Tải ảnh PNG'}</button>
           </div>
-        </div>
 
         <div className="tools">
           {mobile && <Segmented label="Kiểu xem" value={view} onChange={setView} options={[['cards', 'Từng cung'], ['grid', 'Lưới 4x4']]} />}
@@ -157,15 +186,16 @@ export default function ChartPage({ chart, onEdit }) {
           <label className="check"><input type="checkbox" checked={showLuu} onChange={(e) => setShowLuu(e.target.checked)} /> Sao lưu năm {year}</label>
           {mobile && view === 'grid' && (
             <div className="zoom">
-              <button type="button" className="btn" aria-label="Thu nhỏ" onClick={() => setZoom((z) => Math.max(0.35, z - 0.15))}>−</button>
+              <button type="button" className="btn" aria-label="Thu nhỏ" onClick={() => setZoom((z) => Math.max(0.3, z - 0.15))}>−</button>
               <button type="button" className="btn" aria-label="Phóng to" onClick={() => setZoom((z) => Math.min(1.25, z + 0.15))}>+</button>
             </div>
           )}
         </div>
+        </div>
 
         {mobile && view === 'cards' && <Cards chart={chart} luck={luck} full={full} showLuu={showLuu} onPalace={openPalace} onStar={openStar} />}
         {mobile && view === 'grid' && <div className="pan"><div style={{ width: 1000, zoom }}><ChartGrid {...gridProps} /></div></div>}
-        {!mobile && <ChartGrid {...gridProps} hovered={hovered} onHover={setHovered} />}
+        {!mobile && <Fit deps={[chart, luck, full, showLuu]}><ChartGrid {...gridProps} hovered={hovered} onHover={setHovered} /></Fit>}
 
         <div className="legend">
           {Object.entries(hanhClass).map(([h, c]) => <span key={h} className={c}><i />{h}</span>)}
