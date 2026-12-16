@@ -56,12 +56,7 @@ function Cards({ chart, luck, full, showLuu, onPalace, onStar, onInfo }) {
 // Đặt trọn lá số vào màn hình với cỡ chữ lớn nhất còn vừa.
 // Dùng transform thay cho zoom: Safari trên iPhone không thu chữ theo zoom nên chữ đè lên nhau.
 const overflows = (el) => el.scrollWidth > el.clientWidth + 1
-// desk: máy tính, lá số dáng đứng ở giữa, rộng không quá chiều cao.
-// Chỉ khi màn hình quá thấp làm chữ khó đọc mới nới rộng thêm.
-const SIDE = 254 // cột bên phải và khoảng cách
-const GOOD = 0.96 // chữ sao khoảng 12px, đủ lớn nên không cần rộng thêm
-const READABLE = 0.74 // chữ sao khoảng 9px
-function Fit({ deps, phone, desk, scale = 1, children }) {
+function Fit({ deps, phone, scale = 1, children }) {
   const outer = useRef(null)
   useLayoutEffect(() => {
     const box = outer.current
@@ -69,15 +64,14 @@ function Fit({ deps, phone, desk, scale = 1, children }) {
     const inner = sizer.firstElementChild
     let lastWidth = 0
     const run = () => {
-      const avail = desk ? box.parentElement.clientWidth - SIDE : box.clientWidth
-      lastWidth = box.clientWidth
+      const width = box.clientWidth
+      lastWidth = width
       const room = phone
         ? Math.max(480, innerHeight * 0.92)
         : Math.max(420, innerHeight - (box.getBoundingClientRect().top + scrollY) - 12)
       const layout = (width, z) => {
         inner.style.width = `${width / z}px`
         box.classList.toggle('narrow', width / z < 1240)
-        box.classList.toggle('roomy', width / z >= 900 && width / z < 1240)
       }
       const fits = (width, z) => {
         layout(width, z)
@@ -89,18 +83,7 @@ function Fit({ deps, phone, desk, scale = 1, children }) {
         return z
       }
       inner.style.height = 'auto'
-      let width = avail
-      let z = 0
-      if (desk) {
-        for (let w = Math.min(avail, room * 0.8); ; w = Math.min(avail, w + 40)) {
-          if (w > room && z >= READABLE) break
-          const k = largest(w, Math.max(0.5, z), 1.2)
-          if (k > z * 1.015) { z = k; width = w }
-          if (z >= GOOD || w >= avail) break
-        }
-      } else {
-        z = largest(width, phone ? 0.3 : 0.5, phone ? 1 : 1.35)
-      }
+      const z = largest(width, phone ? 0.3 : 0.5, phone ? 1 : 1.35)
       layout(width, z)
       if (!phone && inner.offsetHeight * z <= room) inner.style.height = `${room / z}px`
       inner.style.transform = `scale(${z * scale})`
@@ -114,7 +97,7 @@ function Fit({ deps, phone, desk, scale = 1, children }) {
     const onResize = () => { if (!phone || box.clientWidth !== lastWidth) run() }
     addEventListener('resize', onResize)
     return () => { live = false; removeEventListener('resize', onResize) }
-  }, [...deps, phone, desk, scale])
+  }, [...deps, phone, scale])
   return <div className={`fit${phone ? ' phone' : ''}`} ref={outer}><div className="fit-size"><div className="fit-in">{children}</div></div></div>
 }
 
@@ -201,6 +184,18 @@ export default function ChartPage({ chart, onEdit }) {
 
   const gridProps = { chart, luck, full, showLuu, lines, selected, onPalace: openPalace, onStar: openStar, onInfo: openInfo }
 
+  // Máy tính: chú thích nằm trên lá số. Điện thoại và máy tính bảng: nằm dưới.
+  const desk = !mobile && !coarse
+  const legend = (
+    <div className="legend">
+      <button type="button" className="btn" onClick={() => openInfo()}>Giải thích các mục trên lá số</button>
+      {Object.entries(hanhClass).map(([h, c]) => <span key={h} className={c}><i />{h}</span>)}
+      <span>(M) Miếu, (V) Vượng, (Đ) Đắc, (B) Bình, (H) Hãm</span>
+      <span className="note">Th. là tháng hạn, ĐV. là cung theo đại vận, LN. là cung theo lưu niên đại vận {year}. Chữ "năm" ở đáy ô là năm tiểu vận đi qua cung.</span>
+      {!mobile && <span className="note">{lines === 'tam' ? 'Rê chuột vào một cung để xem tam hợp và xung chiếu.' : 'Rê chuột vào một cung để xem cung đó phát Lộc, Quyền, Khoa, Kỵ đi đâu.'}</span>}
+    </div>
+  )
+
   return (
     <>
       <section className={`wrap chart-sec${mobile ? ' phone' : coarse ? ' tablet' : ' desk'}`}>
@@ -230,17 +225,11 @@ export default function ChartPage({ chart, onEdit }) {
         </div>
         </div>
 
+        {desk && legend}
         {mobile && view === 'cards' && <Cards chart={chart} luck={luck} full={full} showLuu={showLuu} onPalace={openPalace} onStar={openStar} onInfo={openInfo} />}
         {mobile && view === 'grid' && <Fit phone scale={zoom} deps={[chart, luck, full, showLuu]}><ChartGrid {...gridProps} /></Fit>}
-        {!mobile && <Fit desk={!coarse} deps={[chart, luck, full, showLuu]}><ChartGrid {...gridProps} hovered={hovered} onHover={setHovered} /></Fit>}
-
-        <div className="legend">
-          <button type="button" className="btn" onClick={() => openInfo()}>Giải thích các mục trên lá số</button>
-          {Object.entries(hanhClass).map(([h, c]) => <span key={h} className={c}><i />{h}</span>)}
-          <span>(M) Miếu, (V) Vượng, (Đ) Đắc, (B) Bình, (H) Hãm</span>
-          <span>Th. là tháng hạn, ĐV. là cung theo đại vận, LN. là cung theo lưu niên đại vận {year}. Chữ "năm" ở đáy ô là năm tiểu vận đi qua cung.</span>
-          {!mobile && <span>{lines === 'tam' ? 'Rê chuột vào một cung để xem tam hợp và xung chiếu.' : 'Rê chuột vào một cung để xem cung đó phát Lộc, Quyền, Khoa, Kỵ đi đâu.'}</span>}
-        </div>
+        {!mobile && <Fit deps={[chart, luck, full, showLuu]}><ChartGrid {...gridProps} hovered={hovered} onHover={setHovered} /></Fit>}
+        {!desk && legend}
       </section>
 
       <Overview chart={chart} onInfo={openInfo} />
