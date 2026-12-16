@@ -6,7 +6,7 @@ import { hanhClass } from './ChartGrid.jsx'
 const toneClass = { good: 'gold', mid: '', hard: 'red' }
 export const Tone = ({ tone }) => <span className={`tag ${toneClass[tone.key]}`}>{tone.label}</span>
 
-export function Overview({ chart }) {
+export function Overview({ chart, onInfo }) {
   const o = readOverview(chart)
   return (
     <section className="wrap read" id="tong-quan">
@@ -22,6 +22,10 @@ export function Overview({ chart }) {
         </div>
         <dl className="facts">
           {o.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          <div>
+            <dt>Chủ mệnh {chart.menhChu}, chủ thân {chart.thanChu}</dt>
+            <dd>Hai sao chủ quản theo tuổi của bạn. <button type="button" className="link" onClick={() => onInfo('chu-menh')}>Xem giải thích</button></dd>
+          </div>
         </dl>
       </div>
     </section>
@@ -55,6 +59,9 @@ export function PalaceReading({ chart, index, onStar, brief }) {
           </ul>
         </>
       )}
+
+      <h4>Vòng Tràng Sinh: {r.trangSinh.name}</h4>
+      <p>{r.trangSinh.stage} {r.trangSinh.text}</p>
 
       <h4>Các cung hội chiếu</h4>
       <p>

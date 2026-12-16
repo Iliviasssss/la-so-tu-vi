@@ -3,6 +3,8 @@ import { flushSync } from 'react-dom'
 import { mod } from '../lib/canchi.js'
 import { yearLuck } from '../lib/chart.js'
 import { solarToLunar } from '../lib/lunar.js'
+import { chartHash } from '../lib/link.js'
+import { chartToPng } from '../lib/exportImage.js'
 import ChartGrid, { PalaceBody, PalaceHead, hanhClass } from './ChartGrid.jsx'
 import { Segmented } from './BirthForm.jsx'
 import Drawer from './Drawer.jsx'
@@ -20,7 +22,7 @@ function useMedia(q) {
   return m
 }
 
-function Cards({ chart, luck, full, showLuu, onPalace, onStar }) {
+function Cards({ chart, luck, full, showLuu, onPalace, onStar, onInfo }) {
   const ref = useRef(null)
   const tabs = useRef(null)
   const [cur, setCur] = useState(0)
@@ -41,7 +43,7 @@ function Cards({ chart, luck, full, showLuu, onPalace, onStar }) {
           <div className="slide" key={p.index}>
             <div className="cell">
               <PalaceHead palace={p} luck={luck} title={<span className="p-name">{p.name}</span>} />
-              <PalaceBody palace={p} luck={luck} full={full} onStar={onStar} showLuu={showLuu} />
+              <PalaceBody palace={p} luck={luck} full={full} onStar={onStar} onInfo={onInfo} showLuu={showLuu} />
               <button type="button" className="btn wide" onClick={() => onPalace(p.index)}>Đọc luận giải cung {p.name}</button>
             </div>
           </div>
@@ -125,6 +127,7 @@ export default function ChartPage({ chart, onEdit }) {
 
   const openPalace = (i) => { setSelected(i); setReading(i); setDrawer({ palace: i }) }
   const openStar = (name) => { setSelected(chart.where[name]); setDrawer({ star: name }) }
+  const openInfo = (info = 'chu-menh', palace) => { setSelected(palace ?? null); setDrawer({ info, palace }) }
   const closeDrawer = () => { setDrawer(null); setSelected(null) }
   const readFull = (i) => {
     setReading(i)
@@ -135,10 +138,8 @@ export default function ChartPage({ chart, onEdit }) {
   const save = async (kind) => {
     flushSync(() => setBusy(kind))
     try {
-      const { toPng } = await import('html-to-image')
-      await document.fonts.ready
       const el = exportRef.current
-      const url = await toPng(el, { pixelRatio: 2.5, backgroundColor: '#FAF8F5' })
+      const url = await chartToPng(el)
       const file = `la-so-${slug(chart.input.name) || 'tu-vi'}`
       if (kind === 'pdf') {
         const { jsPDF } = await import('jspdf')
@@ -168,14 +169,14 @@ export default function ChartPage({ chart, onEdit }) {
 
   const share = async () => {
     try {
-      await navigator.clipboard.writeText(location.href)
+      await navigator.clipboard.writeText(location.href.split('#')[0] + chartHash(chart.input))
       setToast('Đã chép link. Link có chứa họ tên và ngày giờ sinh.')
     } catch {
       setToast('Trình duyệt chặn việc chép. Bạn chép link trên thanh địa chỉ nhé.')
     }
   }
 
-  const gridProps = { chart, luck, full, showLuu, lines, selected, onPalace: openPalace, onStar: openStar }
+  const gridProps = { chart, luck, full, showLuu, lines, selected, onPalace: openPalace, onStar: openStar, onInfo: openInfo }
 
   return (
     <>
@@ -206,25 +207,27 @@ export default function ChartPage({ chart, onEdit }) {
         </div>
         </div>
 
-        {mobile && view === 'cards' && <Cards chart={chart} luck={luck} full={full} showLuu={showLuu} onPalace={openPalace} onStar={openStar} />}
+        {mobile && view === 'cards' && <Cards chart={chart} luck={luck} full={full} showLuu={showLuu} onPalace={openPalace} onStar={openStar} onInfo={openInfo} />}
         {mobile && view === 'grid' && <Fit phone touch scale={zoom} deps={[chart, luck, full, showLuu]}><ChartGrid {...gridProps} /></Fit>}
         {!mobile && <Fit touch={coarse} deps={[chart, luck, full, showLuu]}><ChartGrid {...gridProps} hovered={hovered} onHover={setHovered} /></Fit>}
 
         <div className="legend">
+          <button type="button" className="btn" onClick={() => openInfo()}>Giải thích các mục trên lá số</button>
           {Object.entries(hanhClass).map(([h, c]) => <span key={h} className={c}><i />{h}</span>)}
           <span>(M) Miếu, (V) Vượng, (Đ) Đắc, (B) Bình, (H) Hãm</span>
-          <span>Th. là tháng hạn, ĐV. là cung theo đại vận, LN. là cung theo lưu niên đại vận {year}. Chi ở đáy ô là năm tiểu vận đi qua cung.</span>
+          <span>Th. là tháng hạn, ĐV. là cung theo đại vận, LN. là cung theo lưu niên đại vận {year}. Chữ "năm" ở đáy ô là năm tiểu vận đi qua cung.</span>
           {!mobile && <span>{lines === 'tam' ? 'Rê chuột vào một cung để xem tam hợp và xung chiếu.' : 'Rê chuột vào một cung để xem cung đó phát Lộc, Quyền, Khoa, Kỵ đi đâu.'}</span>}
         </div>
       </section>
 
-      <Overview chart={chart} />
+      <Overview chart={chart} onInfo={openInfo} />
       <PalaceSection chart={chart} index={reading} onIndex={setReading} onStar={openStar} />
       <LuckSection chart={chart} luck={luck} year={year} minYear={birthYear} onYear={setYear} onPalace={openPalace} />
 
       {drawer && (
         <Drawer
           chart={chart}
+          luck={luck}
           target={drawer}
           onClose={closeDrawer}
           onStar={openStar}

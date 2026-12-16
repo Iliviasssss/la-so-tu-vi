@@ -1,41 +1,19 @@
 import { useEffect, useMemo, useState } from 'react'
 import { buildChart } from './lib/chart.js'
-import { HOURS } from './lib/canchi.js'
-import { isValidSolar } from './lib/lunar.js'
+import { chartHash, parseHash } from './lib/link.js'
 import BirthForm from './components/BirthForm.jsx'
 import DayLeaf from './components/DayLeaf.jsx'
 import ChartPage from './components/ChartPage.jsx'
 import Almanac from './components/Almanac.jsx'
 
-// Dữ liệu lá số nằm sau dấu # nên không gửi lên máy chủ khi mở link
-function parseHash() {
-  const [path, query = ''] = location.hash.replace(/^#\/?/, '').split('?')
-  const q = new URLSearchParams(query)
-  const [year, month, day] = (q.get('ngay') || '').split('-').map(Number)
-  const calendar = q.get('lich') === 'am' ? 'lunar' : 'solar'
-  const hour = Number(q.get('gio') ?? NaN)
-  const okDate = year >= 1900 && year <= 2100 && (calendar === 'lunar' || isValidSolar(day, month, year))
-  const input = okDate && HOURS[hour]
-    ? { name: (q.get('ten') || '').slice(0, 60), gender: q.get('gt') === 'nu' ? 'nu' : 'nam', calendar, day, month, year, leap: q.get('nhuan') === '1', hour }
-    : null
-  return { page: path === 'lich' ? 'lich' : 'la-so', input, date: okDate ? { day, month, year } : null, hadQuery: !!query }
-}
-
-export function chartHash(i) {
-  const q = new URLSearchParams({ ten: i.name, gt: i.gender, ngay: `${i.year}-${i.month}-${i.day}`, gio: i.hour })
-  if (i.calendar === 'lunar') q.set('lich', 'am')
-  if (i.leap) q.set('nhuan', '1')
-  return `#/la-so?${q}`
-}
-
 export default function App() {
-  const [route, setRoute] = useState(parseHash)
+  const [route, setRoute] = useState(() => parseHash(location.hash))
   const [lastInput, setLastInput] = useState(route.page === 'la-so' ? route.input : null)
   const [editing, setEditing] = useState(false)
 
   useEffect(() => {
     const on = () => {
-      const r = parseHash()
+      const r = parseHash(location.hash)
       setRoute(r)
       setEditing(false)
       if (r.page === 'la-so' && r.input) setLastInput(r.input)

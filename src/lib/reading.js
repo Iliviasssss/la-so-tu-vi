@@ -2,6 +2,7 @@ import { mod } from './canchi.js'
 import { related, yearLuck } from './chart.js'
 import { BRIGHT_LABEL, MAJOR_PROFILE, starInfo } from '../data/stars.js'
 import { MAJOR_AT, PALACE_INFO } from '../data/palaceReadings.js'
+import { NAP_AM_INFO, TRANG_SINH_INFO } from '../data/terms.js'
 
 const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} và ${a.at(-1)}`)
 const allStars = (p) => [...p.majors, ...p.minors]
@@ -107,7 +108,7 @@ export function readPalace(chart, i) {
     .map((s) => ({ star: s.name, hanh: s.hanh, text: starInfo(s.name).text }))
 
   return {
-    palace: p, tone: palaceTone(chart, i), info: PALACE_INFO[p.name], borrowed, opp, tam,
+    palace: p, tone: palaceTone(chart, i), trangSinh: readTrangSinh(p), info: PALACE_INFO[p.name], borrowed, opp, tam,
     main, singles, own, hoi, giap, hoa: [...ownHoa, ...oppHoa], voids,
     giapPalaces: r.giap.map((k) => chart.palaces[k]),
   }
@@ -189,6 +190,62 @@ const TONE_TEXT = {
   good: 'Các sao hội về nhìn chung thuận, có thể chủ động mở rộng.',
   mid: 'Thuận và khó đan xen, nên đi từng bước và giữ dự phòng.',
   hard: 'Sao gây cản trở khá nhiều, nên giữ thế thủ và tránh quyết định vội.',
+}
+
+export function readTrangSinh(p) {
+  const [stage, effect] = TRANG_SINH_INFO[p.trangSinh]
+  return { name: p.trangSinh, stage, text: `Ở cung ${p.name}, chuyện ${THEME[p.name]} ${effect}` }
+}
+
+// Sao chủ mệnh, chủ thân: sao đó đóng ở đâu trong lá số
+function chuText(chart, name, part) {
+  const p = chart.palaces[chart.where[name]]
+  const s = allStars(p).find((x) => x.name === name)
+  const bright = s.bright ? `, ở thế ${BRIGHT_LABEL[s.bright].toLowerCase()}` : ''
+  return [
+    starInfo(name).text,
+    `Trong lá số này, ${name} đóng tại cung ${p.name} (${p.chi})${bright}. Vì vậy ${part} thường gắn với chuyện ${THEME[p.name]}.`,
+  ]
+}
+
+// Giải thích các mục ở giữa lá số
+export function readTerms(chart, luck) {
+  const thanName = chart.palaces[chart.than].name
+  const sole = chart.palaces.filter((p) => p.can === chart.pillars.year.can).length === 1
+  return [
+    { key: 'chu-menh', title: 'Chủ mệnh', value: chart.menhChu, star: chart.menhChu, text: [
+      'Sao chủ quản phần Mệnh, tức con người bẩm sinh và hướng đi ở nửa đầu đời. Sao này lấy theo con giáp của năm sinh, nên người cùng tuổi có chung chủ mệnh. Nó khác với chính tinh đóng ở cung Mệnh.',
+      ...chuText(chart, chart.menhChu, 'hướng đi nửa đầu đời'),
+    ] },
+    { key: 'chu-than', title: 'Chủ thân', value: chart.thanChu, star: chart.thanChu, text: [
+      `Sao chủ quản phần Thân, tức cách bạn hành động và cuộc sống ở nửa sau đời, từ khoảng 30 tuổi trở đi. Sao này cũng lấy theo con giáp của năm sinh. Cung Thân của bạn nằm ở cung ${thanName}.`,
+      ...chuText(chart, chart.thanChu, 'nửa sau cuộc đời'),
+      'Các phái chưa thống nhất chủ mệnh, chủ thân nặng nhẹ ra sao. Nên xem như ý phụ, sau chính tinh ở cung Mệnh và cung Thân.',
+    ] },
+    { key: 'lai-nhan', title: 'Lai nhân cung', value: chart.laiNhan, text: [
+      'Cung có thiên can trùng với thiên can của năm sinh. Đây được xem là nơi khởi nguồn những điều bạn bận tâm nhất.',
+      `Lai nhân cung của bạn là ${chart.laiNhan}, nên chuyện ${THEME[chart.laiNhan]} dễ là động lực lớn trong đời.`,
+      ...(sole ? [] : ['Năm sinh này có hai cung trùng can. Trang chọn cung tính từ Tý trước, có phái chọn cung còn lại.']),
+    ] },
+    { key: 'ban-menh', title: 'Bản mệnh', value: chart.napMenh, text: [
+      `Ngũ hành nạp âm của năm sinh. ${chart.napMenh} nghĩa là ${NAP_AM_INFO[chart.napMenh]}, thuộc hành ${chart.menhHanh}.`,
+    ] },
+    { key: 'cuc', title: 'Cục', value: chart.cucName, text: [
+      `Ngũ hành của hoàn cảnh, đi cùng một con số. Số ${chart.cuc} cho biết đại vận đầu tiên bắt đầu lúc ${chart.cuc} tuổi mụ.`,
+      `${menhCucText(chart)[0]}: ${menhCucText(chart)[1]}`,
+    ] },
+    { key: 'am-duong', title: 'Âm dương', value: `${chart.amDuong}, ${chart.thuanLy ? 'thuận lý' : 'nghịch lý'}`, text: [
+      `Năm sinh ${chart.pillars.year.name} là năm ${chart.pillars.year.can % 2 === 0 ? 'dương' : 'âm'}. Yếu tố này cùng với giới tính quyết định đại vận đi theo chiều nào.`,
+      chart.thuanLy ? 'Thuận lý: cung Mệnh hợp với âm dương của năm sinh, việc thường đi đúng hướng.' : 'Nghịch lý: cung Mệnh trái với âm dương của năm sinh, việc hay phải đi đường vòng.',
+    ] },
+    { key: 'can-luong', title: 'Cân lượng', value: `${Math.floor(chart.canLuong / 10)} lượng ${chart.canLuong % 10} chỉ`, text: [
+      'Phép cân xương đoán số: mỗi phần năm, tháng, ngày, giờ sinh có một trọng lượng, cộng lại thành tổng. Theo cách xem dân gian, tổng càng cao thì số càng nhẹ nhàng.',
+      'Đây là phép xem riêng, không thuộc Tử Vi, nên chỉ để tham khảo thêm.',
+    ] },
+    { key: 'nam-xem', title: 'Năm xem', value: `${luck.cc.name} (${luck.year}), ${luck.age} tuổi`, text: [
+      'Năm dùng để tính sao lưu, tiểu vận và tháng hạn. Tuổi ở đây là tuổi mụ, tính cả năm sinh. Bạn đổi năm ở phần Vận hạn.',
+    ] },
+  ]
 }
 
 // Tầng 3

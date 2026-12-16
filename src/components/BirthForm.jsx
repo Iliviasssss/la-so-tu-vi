@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { HOURS, napAm, yearCC } from '../lib/canchi.js'
 import { resolveBirth } from '../lib/chart.js'
 import { isValidSolar, leapMonthOf } from '../lib/lunar.js'
+import { cleanName } from '../lib/link.js'
 
 export function Segmented({ label, value, options, onChange }) {
   return (
@@ -41,7 +42,7 @@ export default function BirthForm({ initial, onSubmit, onCancel }) {
     e.preventDefault()
     setTried(true)
     if (!birth || f.hour === '') return
-    onSubmit({ name: f.name.trim(), gender: f.gender, calendar: f.calendar, day, month, year, leap, hour: Number(f.hour) })
+    onSubmit({ name: cleanName(f.name), gender: f.gender, calendar: f.calendar, day, month, year, leap, hour: Number(f.hour) })
   }
 
   const cc = birth && yearCC(birth.lunar.year)

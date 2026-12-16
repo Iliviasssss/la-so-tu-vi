@@ -45,7 +45,7 @@ export function PalaceHead({ palace: p, luck, title }) {
   )
 }
 
-export function PalaceBody({ palace: p, luck, full, onStar, showLuu, flyMap = {} }) {
+export function PalaceBody({ palace: p, luck, full, onStar, onInfo, showLuu, flyMap = {} }) {
   const minors = full ? p.minors : p.minors.filter((s) => KEY_MINORS.has(s.name) || s.hoa.length)
   const luu = showLuu ? luuByPalace(luck, p.index) : []
   const c = luck.cells[p.index]
@@ -66,10 +66,10 @@ export function PalaceBody({ palace: p, luck, full, onStar, showLuu, flyMap = {}
       </div>
       <div className="p-foot">
         <span title={`Cung của đại vận hiện tại`}>{c.dv && `ĐV.${c.dv}`}</span>
-        <b>{p.trangSinh}</b>
+        <b><button type="button" className="term" title={`${p.trangSinh} là gì?`} onClick={(e) => { e.stopPropagation(); onInfo?.('trang-sinh', p.index) }}>{p.trangSinh}</button></b>
         <span title={`Cung của lưu niên đại vận ${luck.year}`}>{c.ln && `LN.${c.ln}`}</span>
         <span>{p.tuan && <i className="void">Tuần</i>}{p.triet && <i className="void">Triệt</i>}</span>
-        <span title="Tiểu vận vào cung này ở các năm mang chi này">{c.tieu}</span>
+        <span title="Tiểu vận vào cung này ở các năm mang chi này">năm {c.tieu}</span>
       </div>
     </>
   )
@@ -85,7 +85,8 @@ function luuByPalace(luck, i) {
   return [...stars, ...hoa]
 }
 
-function Center({ chart, selected, lines, year }) {
+function Center({ chart, selected, lines, year, onInfo }) {
+  const term = (key, label) => <button type="button" className="term" title={`${label} là gì?`} onClick={(e) => { e.stopPropagation(); onInfo?.(key) }}>{label}</button>
   const { birth, input, pillars } = chart
   const l = birth.lunar
   const hourText = input.hour === 12 ? '23h - 24h' : input.hour === 0 ? '00h - 01h' : `${2 * input.hour - 1}h - ${2 * input.hour + 1}h`
@@ -97,7 +98,7 @@ function Center({ chart, selected, lines, year }) {
     return <line key={`${a}-${b}-${cls}`} x1={p.x} y1={p.y} x2={q.x} y2={q.y} className={cls} {...extra} />
   }
   return (
-    <div className={`center${fly ? ' dim' : r ? ' lit' : ''}`}>
+    <div className={`center${fly ? ' dim' : r ? ' lit' : ''}`} onClick={() => onInfo?.()}>
       <svg className="links" aria-hidden="true">
         <defs>
           {Object.values(hoaClass).map((c) => (
@@ -128,21 +129,21 @@ function Center({ chart, selected, lines, year }) {
           ))}
         </div>
         <dl>
-          <div><dt>Năm xem</dt><dd>{year.cc.name} ({year.year}), {year.age} tuổi</dd></div>
-          <div><dt>Âm dương</dt><dd>{chart.amDuong}, {chart.thuanLy ? 'thuận lý' : 'nghịch lý'}</dd></div>
-          <div><dt>Bản mệnh</dt><dd className={hanhClass[chart.menhHanh]}>{chart.napMenh}</dd></div>
-          <div><dt>Cục</dt><dd><span className={hanhClass[chart.cucHanh]}>{chart.cucName}</span> ({menhCucText(chart)[0]})</dd></div>
-          <div><dt>Cân lượng</dt><dd>{Math.floor(chart.canLuong / 10)} lượng {chart.canLuong % 10} chỉ</dd></div>
-          <div><dt>Chủ mệnh</dt><dd>{chart.menhChu}</dd></div>
-          <div><dt>Chủ thân</dt><dd>{chart.thanChu}</dd></div>
-          <div><dt>Lai nhân cung</dt><dd>{chart.laiNhan}</dd></div>
+          <div><dt>{term('nam-xem', 'Năm xem')}</dt><dd>{year.cc.name} ({year.year}), {year.age} tuổi</dd></div>
+          <div><dt>{term('am-duong', 'Âm dương')}</dt><dd>{chart.amDuong}, {chart.thuanLy ? 'thuận lý' : 'nghịch lý'}</dd></div>
+          <div><dt>{term('ban-menh', 'Bản mệnh')}</dt><dd className={hanhClass[chart.menhHanh]}>{chart.napMenh}</dd></div>
+          <div><dt>{term('cuc', 'Cục')}</dt><dd><span className={hanhClass[chart.cucHanh]}>{chart.cucName}</span> ({menhCucText(chart)[0]})</dd></div>
+          <div><dt>{term('can-luong', 'Cân lượng')}</dt><dd>{Math.floor(chart.canLuong / 10)} lượng {chart.canLuong % 10} chỉ</dd></div>
+          <div><dt>{term('chu-menh', 'Chủ mệnh')}</dt><dd>{chart.menhChu}</dd></div>
+          <div><dt>{term('chu-than', 'Chủ thân')}</dt><dd>{chart.thanChu}</dd></div>
+          <div><dt>{term('lai-nhan', 'Lai nhân cung')}</dt><dd>{chart.laiNhan}</dd></div>
         </dl>
       </div>
     </div>
   )
 }
 
-export default function ChartGrid({ chart, luck, selected = null, hovered = null, onPalace, onHover, onStar, full = true, showLuu = true, lines = 'tam' }) {
+export default function ChartGrid({ chart, luck, selected = null, hovered = null, onPalace, onHover, onStar, onInfo, full = true, showLuu = true, lines = 'tam' }) {
   const active = hovered ?? selected
   const r = active != null && related(active)
   const flyMap = {}
@@ -167,11 +168,11 @@ export default function ChartGrid({ chart, luck, selected = null, hovered = null
               palace={p} luck={luck}
               title={<button type="button" className="p-name" onClick={(e) => { e.stopPropagation(); onPalace?.(p.index) }}>{p.name}</button>}
             />
-            <PalaceBody palace={p} luck={luck} full={full} onStar={onStar} showLuu={showLuu} flyMap={flyMap} />
+            <PalaceBody palace={p} luck={luck} full={full} onStar={onStar} onInfo={onInfo} showLuu={showLuu} flyMap={flyMap} />
           </div>
         )
       })}
-      <Center chart={chart} selected={active} lines={lines} year={luck} />
+      <Center chart={chart} selected={active} lines={lines} year={luck} onInfo={onInfo} />
     </div>
   )
 }
