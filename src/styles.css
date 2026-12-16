@@ -203,13 +203,13 @@ i.hoa.fly { background: var(--paper); color: var(--h); outline: 0; box-shadow: i
 }
 .fit { overflow: hidden; }
 .fit.phone { margin-inline: -12px; overflow: auto; max-height: 92vh; max-height: 92svh; }
-.fit .minors .star:has(.hoa) { white-space: normal; }
+.fit.touch .minors .star:has(.hoa) { white-space: normal; }
 .fit.phone .marks { flex-wrap: wrap; }
 .fit.phone .p-head, .fit.phone .p-foot { column-gap: 2px; }
 .fit.phone .cell { padding-inline: 4px; }
 .fit-size { position: relative; overflow: hidden; }
 .fit-in { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-.fit .star.major { white-space: nowrap; }
+.fit.touch .star.major { white-space: nowrap; }
 .fit .grid { height: 100%; grid-template-rows: repeat(4, auto); }
 .fit .cell { padding: 4px 8px; }
 .fit:not(.narrow) .p-head { display: flex; gap: 6px; }
