@@ -1,3 +1,3 @@
 // Tạo bằng: npm run mat-khau
-export const SALT = 'e443d3506985b49ab3d62c21f8eb914d'
-export const KEY = 'ddff78be9e87ae3d0c254f54236fde5869701834be390c50d8a43f1852bdf749'
+export const SALT = '5e6efd51a2c629bb2fa4a1a3a986afc8'
+export const KEY = '45d371a98807695df9b4d3fdbdd156eded6539cc5dd1213222189e8da1a32106'

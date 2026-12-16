@@ -4,6 +4,9 @@ Ghi lại những gì đã làm, mới nhất ở trên. Trang web: https://iliv
 
 ## 16/12/2026
 
+### Đổi mật khẩu VIP
+- Đã đổi mật khẩu, máy mở khóa trước đó cần nhập lại.
+
 ### Khóa VIP bản thử
 - Bản miễn phí trở lại như trước khi có phần giải nghĩa: lá số, tổng quan, luận giải 12 cung, vận hạn, lịch.
 - VIP gồm: giải nghĩa bằng lời thường, vận hạn từng tháng, xem hợp tuổi.
