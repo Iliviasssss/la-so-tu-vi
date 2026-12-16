@@ -186,16 +186,16 @@ i.hoa.fly { background: var(--paper); color: var(--h); outline: 0; box-shadow: i
 /* Lá số gọn trong một màn hình */
 /* Máy tính: tên, nút và chú thích ở trên, lá số rộng bên dưới, vừa một màn hình */
 .top:has(+ main .desk) .top-in { min-height: 46px; }
-.wrap.chart-sec.desk { width: min(1680px, 100% - 32px); padding-top: 10px; }
-.desk .chart-bar { align-items: center; gap: 6px 20px; margin: 0; font-size: 15px; }
+.wrap.chart-sec.desk { padding-top: 10px; }
+.desk .chart-bar { align-items: center; gap: 6px 14px; margin: 0; font-size: 15px; }
 .desk .chart-title { flex: 1 1 260px; min-width: 0; }
-.desk .chart-title h1 { font-size: 1.4rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.desk .chart-title h1 { font-size: 1.35rem; overflow-wrap: anywhere; }
 .desk .chart-title .lead { font-size: 13.5px; line-height: 1.4; max-width: none; }
-.desk .tools { flex: none; gap: 4px 16px; }
+.desk .tools { flex: none; gap: 4px 12px; }
 .desk .actions { order: 1; gap: 6px; }
-.desk .chart-bar .btn { min-height: 36px; padding: 4px 12px; font-size: 14px; }
+.desk .chart-bar .btn { min-height: 36px; padding: 4px 10px; font-size: 14px; }
 .desk .chart-bar .seg { min-height: 36px; }
-.desk .chart-bar .seg button { min-height: 34px; padding: 4px 12px; }
+.desk .chart-bar .seg button { min-height: 34px; padding: 4px 10px; }
 .desk .check { min-height: 36px; }
 .desk .legend { align-items: center; gap: 2px 16px; margin: 8px 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.5; }
 .desk .legend .btn { order: 1; margin-left: auto; min-height: 30px; padding: 2px 12px; font-size: 13px; }
@@ -279,6 +279,8 @@ i.hoa.fly { background: var(--paper); color: var(--h); outline: 0; box-shadow: i
 /* Máy tính: cột đủ rộng để hai sao cạnh nhau không dính, độ sáng nhỏ lại nhường chỗ cho tên sao */
 .desk .fit:not(.narrow) .minors > div { columns: 2 87px; }
 .desk .fit .minors abbr { font-size: 10.5px; }
+
+.desk .fit:not(.narrow) .minors .star, .desk .fit:not(.narrow) .minors .luu { line-height: 1.25; }
 
 /* Cửa sổ hẹp: xếp sát dòng để chữ lớn hơn */
 .desk .fit.narrow .minors .star, .desk .fit.narrow .minors .luu { line-height: 1.29; }
