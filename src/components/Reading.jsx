@@ -111,13 +111,25 @@ export function PalaceSection({ chart, index, onIndex, onStar }) {
   )
 }
 
+export function YearStepper({ year, minYear, onYear }) {
+  const maxYear = Math.min(2100, minYear + 120)
+  return (
+    <div className="stepper">
+      <button type="button" className="btn" disabled={year <= minYear} onClick={() => onYear(year - 1)} aria-label="Năm trước">‹</button>
+      <select aria-label="Năm xem" value={year} onChange={(e) => onYear(Number(e.target.value))}>
+        {Array.from({ length: maxYear - minYear + 1 }, (_, i) => minYear + i).map((n) => <option key={n}>{n}</option>)}
+      </select>
+      <button type="button" className="btn" disabled={year >= maxYear} onClick={() => onYear(year + 1)} aria-label="Năm sau">›</button>
+    </div>
+  )
+}
+
 export function LuckSection({ chart, luck, year, minYear, onYear, onPalace }) {
   const decades = [...chart.palaces].sort((a, b) => a.ageFrom - b.ageFrom)
   const [pick, setPick] = useState(luck.daiVan >= 0 ? luck.daiVan : decades[0].index)
   useEffect(() => { if (luck.daiVan >= 0) setPick(luck.daiVan) }, [luck.daiVan])
   const d = readDecade(chart, pick)
   const y = readYear(chart, year)
-  const maxYear = Math.min(2100, minYear + 120)
   return (
     <section className="wrap read" id="van-han">
       <h2>Vận hạn từng giai đoạn</h2>
@@ -145,28 +157,12 @@ export function LuckSection({ chart, luck, year, minYear, onYear, onPalace }) {
       <div>
       <div className="year-head">
         <h3>Năm {year}, {luck.cc.name}</h3>
-        <div className="stepper">
-          <button type="button" className="btn" disabled={year <= minYear} onClick={() => onYear(year - 1)} aria-label="Năm trước">‹</button>
-          <select aria-label="Năm xem" value={year} onChange={(e) => onYear(Number(e.target.value))}>
-            {Array.from({ length: maxYear - minYear + 1 }, (_, i) => minYear + i).map((n) => <option key={n}>{n}</option>)}
-          </select>
-          <button type="button" className="btn" disabled={year >= maxYear} onClick={() => onYear(year + 1)} aria-label="Năm sau">›</button>
-        </div>
+        <YearStepper year={year} minYear={minYear} onYear={onYear} />
         <Tone tone={y.tone} />
       </div>
       <article className="luck-art">
         <p className="muted">Tuổi mụ {luck.age}</p>
         {y.notes.map((n) => <p key={n}>{n}</p>)}
-        <h4>Mười hai tháng âm lịch</h4>
-        <ol className="months">
-          {[...luck.cells.keys()].sort((a, b) => luck.cells[a].month - luck.cells[b].month).map((i) => (
-            <li key={i}>
-              <button type="button" onClick={() => onPalace(i)}>
-                <b>Tháng {luck.cells[i].month}</b><span>{chart.palaces[i].name}</span><i className={`dot ${readPalace(chart, i).tone.key}`} title={readPalace(chart, i).tone.label} />
-              </button>
-            </li>
-          ))}
-        </ol>
         <h4>Tứ hóa của năm</h4>
         <ul>
           {y.hoa.map((h) => <li key={h.hoa}><b>Lưu Hóa {h.hoa}</b> ({h.star}) vào cung {h.palaceName}: {h.text}.</li>)}

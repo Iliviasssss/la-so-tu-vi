@@ -24,7 +24,7 @@ export function PlainPalace({ chart, index }) {
   )
 }
 
-export default function Plain({ chart, year, onWhy, onAll }) {
+export default function Plain({ chart, year, onWhy, onAll, onMonths }) {
   const r = readPlain(chart, year)
   const { self, stage, year: y } = r
   const why = (i) => <button type="button" className="link" onClick={() => onWhy(i)}>Vì sao nói vậy?</button>
@@ -91,7 +91,7 @@ export default function Plain({ chart, year, onWhy, onAll }) {
             <div><dt>Tháng thuận hơn</dt><dd>{list(y.easy)} âm lịch</dd></div>
             <div><dt>Tháng nên chậm lại</dt><dd>{list(y.hard)} âm lịch</dd></div>
           </dl>
-          {why(y.index)}
+          <div className="links-row">{why(y.index)}<button type="button" className="link" onClick={onMonths}>Xem từng tháng</button></div>
         </article>
       </div>
       <p className="muted small">Tuổi ghi ở đây là tuổi mụ, lớn hơn tuổi tính theo ngày sinh khoảng một tuổi. Phần sức khỏe không phải chẩn đoán y tế.</p>

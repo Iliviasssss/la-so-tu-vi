@@ -1,9 +1,10 @@
 import { mod } from './canchi.js'
 import { yearLuck } from './chart.js'
+import { isChild, monthTones } from './months.js'
 import { palaceScore, palaceTone } from './reading.js'
 import { MAJOR_AT } from '../data/palaceReadings.js'
 import { MAJOR_PROFILE } from '../data/stars.js'
-import { ADVICE, AREA, FOCUS_AT, LUCK_AT, PLAIN_AT, PLAIN_BORROWED, PLAIN_SELF, STAGE_TONE, TONE_LINE, TOPIC_STAR, YEAR_TONE } from '../data/plain.js'
+import { ADVICE, AREA, CHILD_AREA, CHILD_FOCUS, FOCUS_AT, LUCK_AT, PLAIN_AT, PLAIN_BORROWED, PLAIN_SELF, STAGE_TONE, TONE_LINE, TOPIC_STAR, YEAR_TONE } from '../data/plain.js'
 
 const LEVEL = { good: 0, mid: 1, hard: 2 }
 const RANK = 'MVĐBH'
@@ -73,32 +74,36 @@ export function readPlain(chart, year) {
   const next = stage && chart.palaces.find((p) => p.ageFrom === stage.ageTo + 1)
   const tv = at(luck.tieuVan)
   const yearHoa = (h) => at(luck.hoa.find((x) => x.hoa === h).palace)
-  const months = [...byScore].map((p) => luck.cells[p.index].month)
+  const months = monthTones(chart, year).sort((a, b) => b.score - a.score).map((m) => m.month)
   const sorted = (a) => a.sort((x, y) => x - y)
 
+  const child = isChild(chart, year)
+  const area = child ? { ...AREA, ...CHILD_AREA } : AREA
+  const focus = child ? { ...FOCUS_AT, ...CHILD_FOCUS } : FOCUS_AT
+
   return {
-    child: luck.age < 18,
+    child,
     self: self(chart),
     keys: [
       { title: 'Nơi dễ có lợi nhất', area: AREA[loc.name], text: LUCK_AT[loc.name][0], index: loc.index, kind: 'good' },
       { title: 'Mặt mạnh nhất', area: AREA[best.name], text: TONE_LINE[best.name][LEVEL[palaceTone(chart, best.index).key]], index: best.index, kind: 'good' },
       { title: 'Nơi cần để tâm nhất', area: AREA[ky.name], text: LUCK_AT[ky.name][1], index: ky.index, kind: 'hard' },
     ],
-    topics: (luck.age < 18 ? CHILD : ADULT).map(([name, title]) => ({ title, ...plainPalace(chart, palaceOf(chart, name).index) })),
+    topics: (child ? CHILD : ADULT).map(([name, title]) => ({ title, ...plainPalace(chart, palaceOf(chart, name).index) })),
     stage: stage && {
-      from: stage.ageFrom, to: stage.ageTo, area: AREA[stage.name], index: stage.index,
+      from: stage.ageFrom, to: stage.ageTo, area: area[stage.name], index: stage.index,
       tone: palaceTone(chart, stage.index),
-      text: [FOCUS_AT[stage.name][0], STAGE_TONE[LEVEL[palaceTone(chart, stage.index).key]]],
-      todo: FOCUS_AT[stage.name][1],
+      text: [focus[stage.name][0], STAGE_TONE[LEVEL[palaceTone(chart, stage.index).key]]],
+      todo: focus[stage.name][1],
       next: next && { from: next.ageFrom, area: AREA[next.name] },
     },
     year: {
-      year, age: luck.age, area: AREA[tv.name], index: tv.index,
+      year, age: luck.age, area: area[tv.name], index: tv.index,
       tone: palaceTone(chart, tv.index),
-      text: [FOCUS_AT[tv.name][0], YEAR_TONE[LEVEL[palaceTone(chart, tv.index).key]]],
-      todo: FOCUS_AT[tv.name][1],
-      gain: AREA[yearHoa('Lộc').name],
-      watch: AREA[yearHoa('Kỵ').name],
+      text: [focus[tv.name][0], YEAR_TONE[LEVEL[palaceTone(chart, tv.index).key]]],
+      todo: focus[tv.name][1],
+      gain: area[yearHoa('Lộc').name],
+      watch: area[yearHoa('Kỵ').name],
       easy: sorted(months.slice(0, 3)),
       hard: sorted(months.slice(-3)),
     },

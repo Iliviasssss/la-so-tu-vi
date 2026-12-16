@@ -9,6 +9,7 @@ import ChartGrid, { PalaceBody, PalaceHead, hanhClass } from './ChartGrid.jsx'
 import { Segmented } from './BirthForm.jsx'
 import Drawer from './Drawer.jsx'
 import Plain from './Plain.jsx'
+import Months from './Months.jsx'
 import { LuckSection, Overview, PalaceSection } from './Reading.jsx'
 
 function useMedia(q) {
@@ -236,7 +237,8 @@ export default function ChartPage({ chart, onEdit }) {
         {!desk && legend}
       </section>
 
-      <Plain chart={chart} year={year} onWhy={openWhy} onAll={() => goTo('cung')} />
+      <Plain chart={chart} year={year} onWhy={openWhy} onAll={() => goTo('cung')} onMonths={() => goTo('tung-thang')} />
+      <Months chart={chart} year={year} minYear={birthYear} onYear={setYear} onWhy={openWhy} />
       <PalaceSection chart={chart} index={reading} onIndex={setReading} onStar={openStar} />
       <LuckSection chart={chart} luck={luck} year={year} minYear={birthYear} onYear={setYear} onPalace={openPalace} />
       <Overview chart={chart} onInfo={openInfo} />

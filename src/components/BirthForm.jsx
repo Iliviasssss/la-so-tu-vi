@@ -16,7 +16,7 @@ export function Segmented({ label, value, options, onChange }) {
 
 const range = (n) => Array.from({ length: n }, (_, i) => i + 1)
 
-export default function BirthForm({ initial, onSubmit, onCancel }) {
+export default function BirthForm({ initial, onSubmit, onCancel, unknownHour, submitLabel = 'Lập lá số', cancelLabel = 'Quay lại lá số' }) {
   const [f, setF] = useState(() => ({
     name: '', gender: 'nam', calendar: 'solar', day: '', month: '', year: '', leap: false, hour: '', ...initial,
   }))
@@ -32,7 +32,7 @@ export default function BirthForm({ initial, onSubmit, onCancel }) {
   const { birth, dateError } = useMemo(() => {
     if (!filled) return { dateError: f.year && !yearOk ? 'Năm sinh cần nằm trong khoảng 1900 đến 2100.' : '' }
     if (f.calendar === 'solar' && !isValidSolar(day, month, year)) return { dateError: `Tháng ${month}/${year} không có ngày ${day}.` }
-    const b = resolveBirth({ calendar: f.calendar, day, month, year, leap, hour: Number(f.hour || 0) })
+    const b = resolveBirth({ calendar: f.calendar, day, month, year, leap, hour: Math.max(0, Number(f.hour || 0)) })
     return b ? { birth: b } : { dateError: `Tháng ${month} âm lịch năm ${year} không có ngày ${day}.` }
   }, [filled, f.calendar, f.year, f.hour, day, month, year, yearOk, leap])
 
@@ -94,6 +94,7 @@ export default function BirthForm({ initial, onSubmit, onCancel }) {
         <select value={f.hour} onChange={(e) => set('hour', e.target.value)}>
           <option value="" disabled>Chọn khung giờ</option>
           {HOURS.map((h) => <option key={h.id} value={h.id}>{h.label}</option>)}
+          {unknownHour && <option value={-1}>Không rõ giờ sinh</option>}
         </select>
       </label>
 
@@ -110,8 +111,8 @@ export default function BirthForm({ initial, onSubmit, onCancel }) {
       {tried && missing && !dateError && <p className="error" role="alert">{missing}</p>}
 
       <div className="actions">
-        <button className="btn cta" type="submit">Lập lá số</button>
-        {onCancel && <button className="btn" type="button" onClick={onCancel}>Quay lại lá số</button>}
+        <button className="btn cta" type="submit">{submitLabel}</button>
+        {onCancel && <button className="btn" type="button" onClick={onCancel}>{cancelLabel}</button>}
       </div>
     </form>
   )

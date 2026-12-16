@@ -17,3 +17,5 @@ npm run build
 ```
 
 Mỗi lần đẩy lên nhánh `main`, GitHub Actions tự build và đưa lên GitHub Pages.
+
+Những gì đã làm được ghi trong [NHAT-KY.md](NHAT-KY.md).

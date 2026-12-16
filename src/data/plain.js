@@ -163,3 +163,16 @@ export const YEAR_TONE = [
   'Nhìn chung là một năm có lên có xuống, không nên làm quá nhiều việc cùng lúc.',
   'Nhìn chung là một năm cần thận trọng, việc lớn nên tính kỹ hơn bình thường.',
 ]
+
+// Cách gọi và trọng tâm riêng cho người chưa đủ 18 tuổi
+export const CHILD_AREA = { 'Phụ Mẫu': 'cha mẹ, thầy cô', 'Quan Lộc': 'học hành', 'Nô Bộc': 'bạn bè', 'Tài Bạch': 'cách dùng tiền', 'Tử Tức': 'năng khiếu, sở thích', 'Phu Thê': 'bạn thân' }
+export const CHILD_FOCUS = {
+  'Phụ Mẫu': ['Cha mẹ, thầy cô và việc học có ảnh hưởng lớn.', 'Học đều và giữ lời với người lớn.'],
+  'Điền Trạch': ['Nhà cửa và nếp sinh hoạt có ảnh hưởng nhiều.', 'Giữ góc học tập gọn và sinh hoạt đúng giờ.'],
+  'Quan Lộc': ['Chuyện học chiếm nhiều thời gian và dễ có bước tiến.', 'Tập trung vào môn mạnh, nhờ giúp ở môn yếu.'],
+  'Nô Bộc': ['Bạn bè tác động nhiều đến bạn.', 'Chơi với người tốt và tham gia hoạt động chung.'],
+  'Tài Bạch': ['Đây là lúc học cách quý và dùng tiền đúng.', 'Tập để dành từ khoản nhỏ.'],
+  'Tử Tức': ['Năng khiếu và những thứ tự tay làm ra được chú ý.', 'Dành thời gian đều cho một sở thích.'],
+  'Phu Thê': ['Tình bạn thân trở nên quan trọng.', 'Học cách lắng nghe và nói điều mình nghĩ.'],
+  'Huynh Đệ': ['Anh chị em và bạn thân ở bên bạn nhiều hơn.', 'Chia sẻ việc nhà và giúp nhau học.'],
+}

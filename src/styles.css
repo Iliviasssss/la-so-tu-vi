@@ -341,11 +341,6 @@ li::marker { color: var(--line-strong); }
 .luck-art { max-width: 72ch; display: grid; gap: 12px; }
 .luck-art .art-head { margin: 0; }
 .luck-art .art-head h4 { font-size: 1.1rem; }
-.months { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.months li { margin: 0; }
-.months button { width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 7px 10px; border: 0; background: var(--paper); text-align: left; font-size: 14px; }
-.months button:hover { background: #f2f6f7; }
-.months b { grid-column: 1 / 3; font-weight: 600; }
 .year-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0 0 14px; }
 .luck-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 28px; }
 .stepper { display: flex; gap: 6px; }
@@ -440,6 +435,48 @@ li::marker { color: var(--line-strong); }
 .expert[open] > summary { margin-bottom: 14px; }
 .plist small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); line-height: 1.3; }
 
+/* Vận hạn từng tháng */
+.links-row { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.month-pick { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.month-pick button { position: relative; display: grid; gap: 2px; padding: 12px 14px; border: 0; background: var(--paper); text-align: left; }
+.month-pick button:hover { background: #f2f6f7; }
+.month-pick button:focus-visible { outline-offset: -4px; }
+.month-pick b { font-weight: 600; }
+.month-pick span { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.month-pick .dot { position: absolute; top: 18px; right: 12px; }
+.month-pick button[aria-pressed='true'] { background: var(--primary); color: #fff; }
+.month-pick button[aria-pressed='true'] span { color: #dbe8ee; }
+.keydots { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 12px 0 28px; font-size: 14px; color: var(--muted); }
+.plain .keydots { max-width: none; }
+.keydots span { display: inline-flex; align-items: center; gap: 7px; }
+.month-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; align-items: start; }
+.month-body > div { display: grid; gap: 12px; }
+.month-body .art-head { margin: 0; }
+.month-facts { display: grid; gap: 16px; margin: 0; }
+.month-facts div { display: grid; gap: 2px; }
+.month-facts dt { font-weight: 600; }
+.month-facts dd { margin: 0; }
+.days { display: flex; flex-wrap: wrap; gap: 2px 20px; }
+
+/* Xem hợp tuổi */
+.match { padding-top: 40px; }
+.match > .lead { margin: 8px 0 24px; max-width: 68ch; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.person { display: grid; gap: 2px; padding: 16px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; }
+.person span { font-size: 14px; color: var(--muted); }
+.person b { font-size: 1.15rem; overflow-wrap: anywhere; }
+.person .link { margin-top: 6px; min-height: 32px; }
+.match-form { margin-top: 28px; }
+.match-form h2 { margin-bottom: 16px; font-size: 1.35rem; }
+.match-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 24px 0 12px; }
+.verdict { display: grid; gap: 8px; margin-top: 16px; padding: 24px 28px; background: var(--gold-soft); border-radius: 4px; }
+.verdict h2 { font-size: 2rem; color: var(--gold-ink); }
+.verdict.mid { background: var(--primary-soft); }
+.verdict.mid h2 { color: var(--primary); }
+.verdict.low { background: var(--red-soft); }
+.verdict.low h2 { color: var(--red); }
+.todo { display: grid; gap: 8px; margin: 0 0 24px; padding-left: 22px; max-width: 68ch; }
+
 @media (max-width: 1100px) {
   .decades { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .decades button:nth-child(7) { border-left: 0; }
@@ -447,7 +484,8 @@ li::marker { color: var(--line-strong); }
   .center { padding: 12px; }
 }
 @media (max-width: 899px) {
-  .keys, .topics, .now { grid-template-columns: minmax(0, 1fr); }
+  .keys, .topics, .now, .month-body { grid-template-columns: minmax(0, 1fr); }
+  .month-pick { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .now article:only-child { grid-column: auto; }
   .self h3 { font-size: 1.6rem; }
   .hero, .over, .self, .alm-body, .luck-cols { grid-template-columns: minmax(0, 1fr); gap: 36px; }
@@ -463,7 +501,16 @@ li::marker { color: var(--line-strong); }
 @media (max-width: 560px) {
   .top nav a { padding: 0 8px; font-size: 15px; }
   .brand { font-size: 1rem; gap: 8px; }
-  .row2 { grid-template-columns: 1fr; }
+  .wide-only { display: none; }
+  .row2, .pair { grid-template-columns: minmax(0, 1fr); }
+  .month-pick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .month-pick button { padding: 10px; }
+  .month-pick b { font-size: 15px; }
+  .month-pick span { font-size: 13px; }
+  .month-pick .dot { top: 16px; right: 8px; }
+  .match-bar .seg { width: 100%; }
+  .match-bar .seg button { padding: 6px 8px; font-size: 14px; white-space: normal; }
+  .verdict { padding: 20px; }
   .row3 { gap: 10px; }
   .form .cta { width: 100%; }
   .chart-bar .actions { display: grid; grid-template-columns: repeat(4, auto); gap: 6px; width: 100%; }

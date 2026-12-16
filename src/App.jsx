@@ -5,6 +5,7 @@ import BirthForm from './components/BirthForm.jsx'
 import DayLeaf from './components/DayLeaf.jsx'
 import ChartPage from './components/ChartPage.jsx'
 import Almanac from './components/Almanac.jsx'
+import Match from './components/Match.jsx'
 
 export default function App() {
   const [route, setRoute] = useState(() => parseHash(location.hash))
@@ -43,7 +44,8 @@ export default function App() {
           </a>
           <nav aria-label="Trang">
             <a href={chart ? chartHash(lastInput) : '#/la-so'} aria-current={route.page === 'la-so' ? 'page' : undefined}>Lá số</a>
-            <a href="#/lich" aria-current={route.page === 'lich' ? 'page' : undefined}>Lịch vạn niên</a>
+            <a href="#/hop-tuoi" aria-current={route.page === 'hop-tuoi' ? 'page' : undefined}>Hợp tuổi</a>
+            <a href="#/lich" aria-current={route.page === 'lich' ? 'page' : undefined}>Lịch<span className="wide-only">&nbsp;vạn niên</span></a>
           </nav>
         </div>
       </header>
@@ -63,6 +65,7 @@ export default function App() {
           </section>
         )}
         {onChart && !editing && <ChartPage key={location.hash} chart={chart} onEdit={() => { setEditing(true); window.scrollTo(0, 0) }} />}
+        {route.page === 'hop-tuoi' && <Match key={location.hash} a={route.a || lastInput} b={route.b} kind={route.kind} />}
         {route.page === 'lich' && <Almanac initial={route.date} chart={chart} />}
       </main>
 
