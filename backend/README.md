@@ -1,7 +1,8 @@
 # Backend: máy chủ của trang Lá số Tử Vi
 
-Node.js (Express) + SQL Server. Hiện làm một việc: **kiểm tra mật khẩu VIP trên máy chủ** thay vì trên trình duyệt.
-Sau này thêm: tạo đơn nạp VIP, nhận báo tiền vào từ mã QR.
+Node.js (Express) + SQL Server. Hiện làm hai việc:
+- **Nạp VIP bằng mã QR**: khách chọn gói, quét mã chuyển khoản, VIP tự mở khi tiền về.
+- **Kiểm tra mật khẩu VIP** (bản thử) trên máy chủ thay vì trên trình duyệt.
 
 ## Cần có
 - Node.js 22 trở lên
@@ -39,10 +40,31 @@ Frontend gọi `/api/...`, Vite chuyển tiếp sang cổng 4000.
 | `GET /api/vip/me` | Gửi kèm `Authorization: Bearer <mã phiên>`. Hỏi phiên còn hạn không |
 | `POST /api/vip/lock` | Khóa VIP lại trên máy đó |
 
-Nhập sai 5 lần trong 10 phút thì bị chặn 10 phút.
+| `GET /api/plans` | Các gói VIP và tài khoản nhận tiền đã khai báo chưa |
+| `POST /api/orders` | Gửi `{ "plan": "thang" }`. Tạo đơn, trả về mã QR, số tiền, nội dung chuyển khoản |
+| `GET /api/orders/<mã>` | Kèm mã phiên của đơn. Hỏi đơn đã nhận tiền chưa |
+| `POST /api/payments/webhook` | Dịch vụ báo tiền vào (mẫu SePay) gọi tới, kèm `Authorization: Apikey <WEBHOOK_KEY>` |
+
+Nhập sai 5 lần trong 10 phút thì bị chặn 10 phút. Mỗi máy tạo tối đa 10 đơn trong 10 phút.
+
+## Nạp VIP bằng mã QR
+1. Điền tài khoản nhận tiền vào `.env`: `BANK_BIN` (mã ngân hàng 6 số, có danh sách trong `.env.example`), `BANK_ACCOUNT`, `BANK_OWNER`, `BANK_NAME`. Khởi động lại máy chủ.
+2. Khách bấm **Mở khóa VIP**, chọn gói. Trang hiện mã QR chuẩn VietQR, ứng dụng ngân hàng nào cũng quét được, tự điền số tiền và nội dung (ví dụ `TUVI8K2PQ7`).
+3. Khi tiền về, đơn chuyển sang đã trả và trang của khách **tự mở VIP** trong vài giây.
+
+Báo tiền về có hai cách:
+- **Bằng tay** (dùng ngay, không cần Internet): mở app ngân hàng, thấy khoản tiền đúng nội dung và đủ số tiền thì chạy
+  `npm run da-nhan-tien -- TUVI8K2PQ7`. Xem các đơn gần đây bằng `npm run xem-don`.
+- **Tự động**: đăng ký dịch vụ báo biến động số dư như SePay, đặt `WEBHOOK_KEY`, cho dịch vụ gọi tới `/api/payments/webhook`.
+  Cách này cần backend có địa chỉ trên Internet, chưa làm.
+
+Mã QR hết hạn sau 15 phút (`ORDER_MINUTES`). Tiền về trễ vẫn mở VIP, vì khách đã trả.
+Giá các gói nằm trong `src/plans.js` (đang để 49.000đ / 30 ngày và 129.000đ / 1 năm, chưa chốt).
+
+Bảng `Orders` giữ các đơn, bảng `Payments` giữ mọi khoản tiền vào nhận được để đối soát, kể cả khoản không khớp đơn nào.
 
 ## Cơ sở dữ liệu
-Bảng `VipSessions`: mỗi lần mở khóa thành công trên một máy là một dòng.
+Bảng `VipSessions`: mỗi lần mở khóa thành công (nhập mật khẩu hoặc nạp tiền) trên một máy là một dòng.
 Chỉ lưu **mã băm** của mã phiên, nên người xem được bảng cũng không dùng lại được.
 
 ## An toàn

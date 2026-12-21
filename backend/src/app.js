@@ -1,12 +1,20 @@
 // Các đường dẫn API. Tách khỏi server.js để bài kiểm tra chạy được mà không cần SQL Server.
+import { timingSafeEqual } from 'node:crypto'
 import express from 'express'
+import { bankReady, createOrder, orderStatus, receivePayment } from './orders.js'
+import { PLANS } from './plans.js'
 import { checkPassword } from './password.js'
 import { limiter } from './limit.js'
 import { newToken, tokenHash } from './sessions.js'
 
 const DAY = 24 * 60 * 60 * 1000
 
-export function createApp({ store, vip, origins = [], limit = limiter() }) {
+const sameText = (a, b) => {
+  const [x, y] = [Buffer.from(String(a)), Buffer.from(String(b))]
+  return x.length === y.length && timingSafeEqual(x, y)
+}
+
+export function createApp({ store, vip, origins = [], limit = limiter(), bank = {}, webhookKey = '', orderMinutes = 15, orderLimit = limiter({ max: 10 }) }) {
   const app = express()
   app.disable('x-powered-by')
   app.use(express.json({ limit: '2kb' }))
@@ -63,6 +71,41 @@ export function createApp({ store, vip, origins = [], limit = limiter() }) {
     const token = bearer(req)
     if (token) await store.remove(tokenHash(token))
     res.json({ ok: true })
+  })
+
+  // Các gói VIP và tài khoản nhận tiền đã khai báo chưa
+  app.get('/api/plans', (req, res) => {
+    res.json({ ready: bankReady(bank), minutes: orderMinutes, plans: PLANS.map(({ key, name, amount, days }) => ({ key, name, amount, days })) })
+  })
+
+  // Tạo đơn nạp VIP và mã QR chuyển khoản
+  app.post('/api/orders', async (req, res) => {
+    const who = req.ip
+    const wait = orderLimit.blocked(who)
+    if (wait) return res.status(429).json({ error: 'too_many', retryAfter: wait })
+    const r = await createOrder(store, { planKey: req.body?.plan, bank, minutes: orderMinutes })
+    if (r.error === 'bad_plan') return res.status(400).json(r)
+    if (r.error === 'no_bank') return res.status(503).json(r)
+    orderLimit.fail(who)
+    res.status(201).json(r)
+  })
+
+  // Trình duyệt hỏi đơn đã nhận tiền chưa, kèm mã phiên nhận lúc tạo đơn
+  app.get('/api/orders/:code', async (req, res) => {
+    const r = await orderStatus(store, String(req.params.code).toUpperCase(), bearer(req))
+    if (!r) return res.status(404).json({ error: 'not_found' })
+    res.json(r)
+  })
+
+  // Dịch vụ báo tiền vào (theo mẫu của SePay) gọi tới mỗi khi tài khoản có giao dịch
+  app.post('/api/payments/webhook', async (req, res) => {
+    const key = /^Apikey (.+)$/i.exec(req.get('authorization') || '')?.[1]
+    if (!webhookKey || !key || !sameText(key, webhookKey)) return res.status(401).json({ success: false })
+    const t = req.body || {}
+    const amount = Number(t.transferAmount)
+    if (t.transferType !== 'in' || !Number.isInteger(amount) || amount <= 0 || t.id == null) return res.json({ success: true, result: 'ignored' })
+    const r = await receivePayment(store, { ref: `sepay-${t.id}`, amount, content: `${t.code || ''} ${t.content || ''}` })
+    res.json({ success: true, ...r })
   })
 
   app.use('/api', (req, res) => res.status(404).json({ error: 'not_found' }))

@@ -1,0 +1,18 @@
+.qr-plans { display: grid; gap: 10px; }
+.qr-plans p { margin: 0; }
+.qr-plans .plan { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; background: var(--paper); border: 1px solid var(--line-strong); border-radius: 4px; text-align: left; }
+.qr-plans .plan:hover:not(:disabled) { border-color: var(--gold); background: var(--gold-soft); }
+.qr-plans .plan span { font-weight: 600; color: var(--gold-ink); }
+.qr-pay { display: grid; gap: 12px; }
+.qr-pay img { width: 220px; height: 220px; justify-self: center; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+.qr-pay img.faded { opacity: .3; }
+.qr-pay dl { display: grid; gap: 4px; margin: 0; }
+.qr-pay dl div { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; align-items: baseline; }
+.qr-pay dt { color: var(--muted); font-size: 15px; }
+.qr-pay dd { margin: 0; overflow-wrap: anywhere; }
+.qr-pay dd .link { padding: 0 0 0 8px; font-size: 14px; }
+.qr-pay .code { letter-spacing: .06em; }
+.qr-pay .qr-status { margin: 0; padding: 10px 14px; border-left: 3px solid var(--gold); background: var(--gold-soft); }
+.qr-pay p { margin: 0; }
+.qr-pay > .link { justify-self: start; padding: 0; }
+.vip-switch { justify-self: start; padding: 0; }

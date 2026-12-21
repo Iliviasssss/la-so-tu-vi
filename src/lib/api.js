@@ -47,3 +47,44 @@ export async function lockVip() {
   saveToken('')
   if (token) await call('/vip/lock', { body: {}, token }).catch(() => {})
 }
+
+// Nạp VIP bằng mã QR
+export async function getPlans() {
+  try {
+    const { status, data } = await call('/plans')
+    return status === 200 ? data : null
+  } catch {
+    return null
+  }
+}
+export async function createOrder(plan) {
+  try {
+    const { status, data } = await call('/orders', { body: { plan } })
+    if (status === 201) return data
+    if (status === 429) return { error: 'wait', minutes: Math.ceil((data.retryAfter || 600) / 60) }
+    return { error: status === 503 ? 'no_bank' : 'offline' }
+  } catch {
+    return { error: 'offline' }
+  }
+}
+// 'pending' | 'paid' | 'expired', hoặc null khi chưa hỏi được
+export async function orderStatus(code, token) {
+  try {
+    const { status, data } = await call(`/orders/${encodeURIComponent(code)}`, { token })
+    return status === 200 ? data.status : null
+  } catch {
+    return null
+  }
+}
+
+// Đơn đang chờ tiền, giữ lại để đóng hộp rồi mở lại vẫn thấy mã QR cũ
+const ORDER = 'tuvi-don'
+export const savedOrder = () => {
+  try {
+    const o = JSON.parse(localStorage.getItem(ORDER) || 'null')
+    return o && Date.now() - new Date(o.expiresAt) < 24 * 60 * 60 * 1000 ? o : null
+  } catch {
+    return null
+  }
+}
+export const saveOrder = (o) => { try { o ? localStorage.setItem(ORDER, JSON.stringify(o)) : localStorage.removeItem(ORDER) } catch { /* trình duyệt chặn lưu */ } }

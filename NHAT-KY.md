@@ -2,6 +2,16 @@
 
 Ghi lại những gì đã làm, mới nhất ở trên. Trang web: https://iliviasssss.github.io/la-so-tu-vi/
 
+## 21/12/2026 (tối)
+
+### Nạp VIP bằng mã QR (chạy trên máy)
+- Hộp "Mở khóa VIP" giờ mặc định là nạp bằng mã QR: chọn gói (49.000đ / 30 ngày hoặc 129.000đ / 1 năm, giá chưa chốt), trang hiện mã QR chuẩn VietQR kèm số tài khoản, số tiền, nội dung chuyển khoản có nút chép.
+- Khi tiền về, trang của khách tự mở VIP trong vài giây. Mã QR hết hạn sau 15 phút, nhưng tiền về trễ vẫn mở. Đóng hộp rồi mở lại vẫn thấy mã cũ.
+- Báo tiền về: bằng tay với lệnh `npm run da-nhan-tien -- <mã đơn>`, hoặc tự động qua dịch vụ báo số dư kiểu SePay (cần backend ra Internet, chưa làm).
+- SQL Server có thêm bảng `Orders` (đơn nạp) và `Payments` (mọi khoản tiền vào, để đối soát).
+- Vẫn nhập được mật khẩu VIP bản thử qua liên kết "Có mật khẩu VIP?".
+- Chưa khai báo tài khoản nhận tiền trong `backend/.env` thì hộp báo "chưa nạp được". Đã thử cả vòng bằng một tài khoản giả, sau đó đã xóa tài khoản giả và dữ liệu thử.
+
 ## 21/12/2026 (chiều)
 
 ### Tách hai phần: frontend và backend

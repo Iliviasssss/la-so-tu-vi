@@ -9,7 +9,9 @@
     "dev": "node --watch src/server.js",
     "tao-csdl": "node scripts/tao-csdl.js",
     "mat-khau": "node scripts/doi-mat-khau.js",
-    "test": "node --test \"test/*.js\""
+    "test": "node --test \"test/*.js\"",
+    "da-nhan-tien": "node scripts/da-nhan-tien.js",
+    "xem-don": "node scripts/xem-don.js"
   },
   "engines": {
     "node": ">=22"
@@ -17,6 +19,7 @@
   "dependencies": {
     "express": "^5.3.0",
     "msnodesqlv8": "^6.3.1",
-    "mssql": "^12.8.9"
+    "mssql": "^12.8.9",
+    "qrcode": "^1.5.4"
   }
 }
