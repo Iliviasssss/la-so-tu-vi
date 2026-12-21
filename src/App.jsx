@@ -1,3 +1,5 @@
+// Đọc dữ liệu từ SQL Server (khi có backend) trước mọi thứ khác
+import './lib/loadContent.js'
 import { useEffect, useMemo, useState } from 'react'
 import { buildChart } from './lib/chart.js'
 import { chartHash, parseHash } from './lib/link.js'

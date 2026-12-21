@@ -94,8 +94,17 @@ Ví dụ xem lời khuyên tình cảm theo sao Tử Vi:
 SELECT ThuTu, NoiDung FROM NoiDung.LoiGiai WHERE Nhom = 'TOPIC_STAR' AND Khoa1 = N'Phu Thê' AND Khoa2 = N'Tử Vi' ORDER BY ThuTu
 ```
 
-Nguồn vẫn là mã của frontend (thư mục `src`). Mỗi lần chạy `nap-du-lieu` các bảng này được tạo lại từ đầu,
-nên **sửa trực tiếp trong SSMS sẽ bị ghi đè**. Lệnh tự đếm và báo nếu số dòng không khớp mã nguồn.
+### Trang đọc dữ liệu từ SQL Server
+Khi chạy trên máy cùng backend, trang gọi `GET /api/noi-dung` lúc mở và dùng dữ liệu trong các bảng này.
+**Sửa câu chữ trong SSMS rồi tải lại trang là thấy ngay**, không cần build lại.
+
+- Chỉ sửa chữ (cột lời giải, ý nghĩa, `NoiDung`...). Đổi tên sao, tên cung, tên can chi sẽ làm lệch cách an sao.
+- Xóa một dòng trong `LoiGiai` thì danh sách đó ngắn lại. Thêm dòng mới thì ghi đúng `Nhom`, `Khoa1`, `Khoa2`, `ThuTu`.
+- Backend tắt hoặc chưa nạp dữ liệu: trang tự dùng dữ liệu sẵn trong mã.
+- Bản trên GitHub Pages không có backend nên vẫn dùng dữ liệu trong mã.
+
+`npm run nap-du-lieu` chỉ tạo bảng lần đầu. Đã có dữ liệu thì lệnh không ghi đè, để giữ chỗ bạn đã sửa.
+Muốn làm lại từ mã nguồn (mất mọi chỗ đã sửa trong SSMS): `npm run nap-du-lieu -- --lam-lai`.
 Mật khẩu VIP không được đưa vào. Các thuật toán an sao (vị trí Lộc Tồn, Thiên Mã...) vẫn nằm trong mã, không phải dữ liệu.
 
 ## An toàn

@@ -73,6 +73,19 @@ export const sqlStore = {
   },
 }
 
+// Toàn bộ dữ liệu nội dung trong schema NoiDung, mỗi bảng một mảng dòng
+export const CONTENT_TABLES = ['Sao', 'DoSangSao', 'TuHoa', 'Cung', 'ChinhTinhTaiCung', 'LucThapHoaGiap', 'TrangSinh', 'TrucNgay', 'ThanTrucNgay', 'NhiThapBatTu', 'NgayLe', 'ThienCan']
+sqlStore.content = async function content() {
+  const pool = await getPool()
+  const has = await pool.request().query("SELECT COUNT(*) AS n FROM sys.tables WHERE schema_id = SCHEMA_ID('NoiDung') AND name = 'LoiGiai'")
+  if (!has.recordset[0].n) return null
+  const tables = {}
+  for (const t of CONTENT_TABLES) tables[t] = (await pool.request().query(`SELECT * FROM NoiDung.${t}`)).recordset
+  const loiGiai = (await pool.request().query('SELECT Nhom, Khoa1, Khoa2, Khoa3, ThuTu, NoiDung, So FROM NoiDung.LoiGiai ORDER BY Id')).recordset
+  const groups = (await pool.request().query('SELECT Ma, Tep FROM NoiDung.NhomDuLieu')).recordset
+  return { tables, groups, loiGiai }
+}
+
 // Lỗi trùng khóa UNIQUE của SQL Server
 const isDuplicate = (e) => [2627, 2601].includes(e.number) || /duplicate key|UNIQUE KEY/i.test(e.message)
 
@@ -85,6 +98,7 @@ export function memoryStore() {
     async find(hash) { const r = rows.get(hash); return r && r.expiresAt > new Date() ? r : null },
     async remove(hash) { rows.delete(hash) },
     async ping() {},
+    content: async () => null,
     orders: new Map(),
     payments: new Map(),
     async createOrder(o) {

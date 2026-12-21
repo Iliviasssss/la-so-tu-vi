@@ -73,6 +73,13 @@ export function createApp({ store, vip, origins = [], limit = limiter(), bank = 
     res.json({ ok: true })
   })
 
+  // Toàn bộ dữ liệu nội dung của trang, đọc từ SQL Server mỗi lần trang mở
+  app.get('/api/noi-dung', async (req, res) => {
+    const data = await store.content()
+    if (!data) return res.status(503).json({ error: 'no_content' })
+    res.set('Cache-Control', 'no-store').json(data)
+  })
+
   // Các gói VIP và tài khoản nhận tiền đã khai báo chưa
   app.get('/api/plans', (req, res) => {
     res.json({ ready: bankReady(bank), minutes: orderMinutes, plans: PLANS.map(({ key, name, amount, days }) => ({ key, name, amount, days })) })

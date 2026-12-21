@@ -69,3 +69,12 @@ test('chỉ trang đã khai báo được gọi, dữ liệu lạ bị từ ch�
   assert.equal(junk.status, 400)
   assert.equal((await call('/api/khong-co')).status, 404)
 })
+
+test('trả dữ liệu nội dung, chưa nạp thì báo 503', async () => {
+  assert.equal((await call('/api/noi-dung')).status, 503)
+  store.content = async () => ({ tables: { Sao: [{ Ten: 'Tử Vi' }] }, groups: [], loiGiai: [] })
+  const res = await call('/api/noi-dung')
+  assert.equal(res.status, 200)
+  assert.equal((await res.json()).tables.Sao[0].Ten, 'Tử Vi')
+  store.content = async () => null
+})

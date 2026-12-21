@@ -2,6 +2,15 @@
 
 Ghi lại những gì đã làm, mới nhất ở trên. Trang web: https://iliviasssss.github.io/la-so-tu-vi/
 
+## 21/12/2026 (khuya, tiếp)
+
+### Trang đọc dữ liệu từ SQL Server
+- Backend có thêm `GET /api/noi-dung`, trả toàn bộ dữ liệu trong schema `NoiDung`.
+- Khi chạy trên máy, trang đọc dữ liệu này trước khi hiện ra. Sửa một câu trong SSMS rồi tải lại trang là thấy (đã thử với ý nghĩa sao Tử Vi).
+- Backend tắt thì trang dùng dữ liệu trong mã như cũ. Bản trên GitHub Pages không đổi.
+- `npm run nap-du-lieu` không còn ghi đè bảng đã có dữ liệu. Muốn làm lại từ mã thì thêm `-- --lam-lai`.
+- Test mới: đưa dữ liệu vào bảng rồi đọc ra phải giống hệt bản trong mã; sửa hoặc xóa một dòng thì trang thấy đúng.
+
 ## 21/12/2026 (khuya)
 
 ### Đưa dữ liệu của trang vào SQL Server
