@@ -1,14 +1,18 @@
 import { CAN, CHI, hanhOf, mod, napAm, relation, yearCC } from './canchi.js'
 import { buildChart, resolveBirth } from './chart.js'
 import { plainPalace, readPlain } from './plain.js'
-import { CAN_TEXT, CHI_TEXT, MENH_TEXT, PHI_TEXT, TEMPER, TEMPER_NAME, TEMPER_PAIR, TODO, VERDICTS } from '../data/match.js'
+import { CAN_TEXT, CHI_TEXT, MENH_EASE, MENH_TEXT, PAIR_NOTE, PHI_TEXT, TEMPER, TEMPER_NAME, TEMPER_PAIR, TODO, VERDICTS } from '../data/match.js'
 
 export const UNKNOWN_HOUR = -1
 
+// Thìn, Ngọ, Dậu, Hợi gặp chính mình là tự hình
+const TU_HINH = [4, 6, 9, 11]
+// Lục hợp mà hai chi khắc nhau (Tý Sửu, Mão Tuất, Tỵ Thân): tốt lúc đầu, về sau dễ nhạt
+const LUC_KHAC = ['0-1', '3-10', '5-8']
 export function chiRelation(a, b) {
-  if (a === b) return 'same'
+  if (a === b) return TU_HINH.includes(a) ? 'tu' : 'same'
   const sum = (a + b) % 12
-  if (sum === 1) return 'luc'
+  if (sum === 1) return LUC_KHAC.includes([a, b].sort((x, y) => x - y).join('-')) ? 'lucKhac' : 'luc'
   if (mod(a - b, 4) === 0) return 'tam'
   if (mod(a - b, 12) === 6) return 'xung'
   if (sum === 7) return 'hai'
@@ -17,7 +21,7 @@ export function chiRelation(a, b) {
 }
 export function canRelation(a, b) {
   const d = Math.abs(a - b)
-  if (d === 5) return 'hop'
+  if (d === 5) return `hop${Math.min(a, b)}`
   // Giáp Canh, Ất Tân, Bính Nhâm, Đinh Quý
   return d === 6 ? 'xung' : 'none'
 }
@@ -51,6 +55,20 @@ function person(input, fallback, today) {
   }
 }
 
+// Ngoại lệ của nạp âm: có mệnh không sợ, thậm chí mừng khi bị khắc
+// [mệnh bị khắc, hành khắc nó, mệnh khắc nó mà vẫn thắng, 'not' = không sợ | 'glad' = mừng]
+const EASE = [
+  ['Hải Trung Kim', 'Hỏa', 'Tích Lịch Hỏa', 'not'], ['Sa Trung Kim', 'Hỏa', 'Tích Lịch Hỏa', 'not'],
+  ['Kiếm Phong Kim', 'Hỏa', '', 'glad'],
+  ['Đại Lâm Mộc', 'Kim', 'Kiếm Phong Kim', 'not'], ['Bình Địa Mộc', 'Kim', 'Kiếm Phong Kim', 'not'],
+  ['Thiên Hà Thủy', 'Thổ', '', 'not'], ['Đại Hải Thủy', 'Thổ', '', 'not'],
+  ['Thiên Thượng Hỏa', 'Thủy', '', 'not'], ['Tích Lịch Hỏa', 'Thủy', '', 'not'],
+]
+export function easeOf(hitter, victim) {
+  const e = EASE.find(([v, h, beat]) => v === victim && h === hanhOf(hitter) && hitter !== beat)
+  return e ? e[3] : null
+}
+
 const tagOf = (s) => (s > 0.4 ? { key: 'good', label: 'Hợp' } : s < -0.4 ? { key: 'hard', label: 'Cần để ý' } : { key: 'mid', label: 'Bình thường' })
 const LIMIT = { doi: [4, 1.5, -1.5], viec: [3, 1, -1.5], nha: [3, 1, -1.5] }
 
@@ -74,13 +92,29 @@ export function readMatch(inputA, inputB, wanted, today) {
 
   const items = []
   const add = (title, [score, text], basis) => items.push({ title, score, text: say(text), basis, tone: tagOf(score) })
-  const chi = CHI_TEXT[chiRelation(a.cc.chi, b.cc.chi)]
+  const chiRel = chiRelation(a.cc.chi, b.cc.chi)
+  const chi = CHI_TEXT[chiRel]
   add('Nhịp sống khi ở cạnh nhau', chi, `Tuổi ${a.animal} và tuổi ${b.animal}: ${chi[2]}.`)
-  const can = CAN_TEXT[canRelation(a.cc.can, b.cc.can)]
+  const canRel = canRelation(a.cc.can, b.cc.can)
+  const can = CAN_TEXT[canRel]
   add('Suy nghĩ và cách quyết định', can, `Can ${CAN[a.cc.can]} và can ${CAN[b.cc.can]}: ${can[2]}.`)
+  // Cả can lẫn chi cùng hợp, hoặc cùng xung
+  const pair = canRel.startsWith('hop') && chiRel.startsWith('luc') ? 'hop' : canRel === 'xung' && chiRel === 'xung' ? 'xung' : null
+
   const rel = relation(hanhOf(a.nap), hanhOf(b.nap))
   const how = { generates: 'sinh cho', generated: 'được sinh bởi', same: 'cùng hành với', controls: 'khắc', controlled: 'bị khắc bởi' }[rel]
-  add('Sự nâng đỡ lẫn nhau', MENH_TEXT[rel], `Mệnh ${a.nap} ${how} mệnh ${b.nap}.`)
+  const [hitter, victim] = rel === 'controls' ? [a, b] : rel === 'controlled' ? [b, a] : []
+  const ease = hitter ? easeOf(hitter.nap, victim.nap) : null
+  const eased = (t) => t.replaceAll('{v}', victim === a ? '{a}' : '{b}').replaceAll('{h}', victim === a ? '{b}' : '{a}').replaceAll('{n}', victim.nap)
+  // Tuổi đã hợp cả can lẫn chi thì mệnh khắc không đáng lo; vài mệnh không sợ bị khắc
+  const menh = pair === 'hop' && hitter ? [0, MENH_EASE.pair]
+    : ease ? [ease === 'glad' ? 0.5 : 0, eased(MENH_EASE[ease])]
+      : MENH_TEXT[rel]
+  // Tuổi hợp mà mệnh lại sinh cho nhau: gốc vững
+  const note = pair || (['luc', 'lucKhac', 'tam'].includes(chiRel) && rel.startsWith('generat') ? 'goc' : null)
+  const why = pair === 'hop' && hitter ? ', nhưng tuổi hợp cả can lẫn chi'
+    : ease ? `, nhưng ${victim.nap} ${ease === 'glad' ? 'mừng khi gặp' : 'không sợ'} hành ${hanhOf(hitter.nap)}` : ''
+  add('Sự nâng đỡ lẫn nhau', menh, `Mệnh ${a.nap} ${how} mệnh ${b.nap}${why}.`)
   if (a.chart && b.chart) {
     const t = [a, b].map((p) => TEMPER[leadStar(p.chart)])
     const [score, text] = TEMPER_PAIR[[...t].sort().join('-')]
@@ -102,7 +136,7 @@ export function readMatch(inputA, inputB, wanted, today) {
   return {
     a, b, kind, minor, total, level, label: VERDICTS[level][0], line: VERDICTS[level][1][kind],
     items, best: sorted[0].score > 0.4 ? sorted[0] : null, care: sorted.at(-1).score < -0.4 ? sorted.at(-1) : null,
-    messages, known: !!(a.chart && b.chart), todo: TODO[kind],
+    messages, known: !!(a.chart && b.chart), todo: TODO[kind], pair: note && PAIR_NOTE[note],
   }
 }
 

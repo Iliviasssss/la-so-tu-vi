@@ -3,6 +3,7 @@ import { HOURS } from '../lib/canchi.js'
 import { matchHash } from '../lib/link.js'
 import { UNKNOWN_HOUR, readMatch } from '../lib/match.js'
 import { KINDS } from '../data/match.js'
+import { BOOK } from '../data/sources.js'
 import BirthForm, { Segmented } from './BirthForm.jsx'
 import { Tone } from './Reading.jsx'
 
@@ -92,6 +93,7 @@ export default function Match({ a: a0, b: b0, kind: k0 }) {
           <div className={`verdict ${r.level}`}>
             <h2>{r.label}</h2>
             <p className="say">{r.line}</p>
+            {r.pair && <p>{r.pair}</p>}
             {r.best && <p><b>Điểm mạnh nhất:</b> {r.best.title.toLowerCase()}.</p>}
             {r.care && <p><b>Cần để ý nhất:</b> {r.care.title.toLowerCase()}.</p>}
           </div>
@@ -130,6 +132,7 @@ export default function Match({ a: a0, b: b0, kind: k0 }) {
             <ul>{r.items.map((x) => <li key={x.title}>{x.basis}</li>)}</ul>
           </details>
           <p className="muted small">Hợp tuổi chỉ để tham khảo. Cách hai người đối xử với nhau quan trọng hơn kết quả ở đây.</p>
+          <p className="muted small">Cách xét can chi và nạp âm có tham khảo sách {BOOK}. Lời giải thích do trang tự viết.</p>
         </>
       )}
     </section>

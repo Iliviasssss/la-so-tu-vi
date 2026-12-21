@@ -5,6 +5,7 @@ import { WEEKDAYS, dayInfo } from './almanac.js'
 import { TONE_CUTS, palaceScore } from './reading.js'
 import { TU_HOA } from '../data/stars.js'
 import { AREA, CHILD_AREA } from '../data/plain.js'
+import { CHILD_DEED, GOOD_DEED } from '../data/kindness.js'
 import { CHILD_GAIN, CHILD_MONTH, CHILD_WATCH, MONTH_AT, MONTH_GAIN, MONTH_WATCH } from '../data/months.js'
 
 const TONES = { good: 'Thuận lợi', mid: 'Cân bằng', hard: 'Nhiều thử thách' }
@@ -65,6 +66,8 @@ export function readMonth(chart, year, month, all = monthTones(chart, year)) {
     gain: { area: pick(AREA, CHILD_AREA, m.loc), text: pick(MONTH_GAIN, CHILD_GAIN, m.loc) },
     watch: { area: pick(AREA, CHILD_AREA, m.ky), text: pick(MONTH_WATCH, CHILD_WATCH, m.ky) },
     days: monthDays(chart, month, year),
+    // Tháng khó thì gợi ý một việc thiện hợp với mặt cần để ý
+    deed: m.tone.key === 'hard' ? pick(GOOD_DEED, CHILD_DEED, m.ky) : null,
   }
 }
 

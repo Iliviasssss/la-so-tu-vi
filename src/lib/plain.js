@@ -1,7 +1,8 @@
-import { mod } from './canchi.js'
+import { mod, yearCC } from './canchi.js'
 import { yearLuck } from './chart.js'
 import { isChild, monthTones } from './months.js'
 import { palaceScore, palaceTone } from './reading.js'
+import { CHILD_DEED, CHILD_HAN, GOOD_DEED, YEAR_HAN } from '../data/kindness.js'
 import { MAJOR_AT } from '../data/palaceReadings.js'
 import { MAJOR_PROFILE } from '../data/stars.js'
 import { ADVICE, AREA, CHILD_AREA, CHILD_FOCUS, CHILD_LUCK, FOCUS_AT, LUCK_AT, PLAIN_AT, PLAIN_BORROWED, PLAIN_SELF, STAGE_TONE, TONE_LINE, TOPIC_STAR, YEAR_TONE } from '../data/plain.js'
@@ -61,6 +62,20 @@ function self(chart) {
 const ADULT = [['Quan Lộc', 'Công việc'], ['Tài Bạch', 'Tiền bạc'], ['Phu Thê', 'Tình cảm'], ['Tật Ách', 'Sức khỏe'], ['Điền Trạch', 'Nhà cửa'], ['Tử Tức', 'Con cái']]
 const CHILD = [['Quan Lộc', 'Học hành và nghề sau này'], ['Phụ Mẫu', 'Cha mẹ'], ['Tật Ách', 'Sức khỏe'], ['Phúc Đức', 'Tinh thần'], ['Nô Bộc', 'Bạn bè'], ['Huynh Đệ', 'Anh chị em']]
 
+// Năm tuổi, hoặc năm xung cả can lẫn chi với năm sinh
+export function yearHan(birthYear, year) {
+  if (year <= birthYear) return null
+  const [b, y] = [yearCC(birthYear), yearCC(year)]
+  if (b.chi === y.chi) return 'tuoi'
+  // Can xung: Giáp Canh, Ất Tân, Bính Nhâm, Đinh Quý
+  return mod(b.chi - y.chi, 12) === 6 && Math.abs(b.can - y.can) === 6 ? 'xung' : null
+}
+// Việc thiện hợp với những mặt cần để ý, không lặp
+export function goodDeeds(names, child) {
+  const deed = child ? { ...GOOD_DEED, ...CHILD_DEED } : GOOD_DEED
+  return [...new Set(names.map((n) => deed[n]))]
+}
+
 export function readPlain(chart, year) {
   const luck = yearLuck(chart, year)
   const at = (i) => chart.palaces[i]
@@ -78,6 +93,7 @@ export function readPlain(chart, year) {
   const sorted = (a) => a.sort((x, y) => x - y)
 
   const child = isChild(chart, year)
+  const han = yearHan(chart.birth.lunar.year, year)
   const area = child ? { ...AREA, ...CHILD_AREA } : AREA
   const luckAt = child ? { ...LUCK_AT, ...CHILD_LUCK } : LUCK_AT
   const focus = child ? { ...FOCUS_AT, ...CHILD_FOCUS } : FOCUS_AT
@@ -107,6 +123,8 @@ export function readPlain(chart, year) {
       watch: area[yearHoa('Kỵ').name],
       easy: sorted(months.slice(0, 3)),
       hard: sorted(months.slice(-3)),
+      han: han && { title: YEAR_HAN[han][0].replace('{year}', year), text: child ? CHILD_HAN[han] : YEAR_HAN[han][1] },
+      deeds: goodDeeds([yearHoa('Kỵ').name, ...(palaceTone(chart, tv.index).key === 'hard' ? [tv.name] : []), ...(han ? ['Tật Ách'] : [])], child),
     },
   }
 }

@@ -2,6 +2,20 @@
 
 Ghi lại những gì đã làm, mới nhất ở trên. Trang web: https://iliviasssss.github.io/la-so-tu-vi/
 
+## 21/12/2026
+
+### Đối chiếu với sách Dự đoán theo Tứ Trụ (Thiệu Vĩ Hoa)
+- Sách là Tứ Trụ, khác Tử Vi, nên chỉ dùng phần chung: can chi, xung hợp, nạp âm, hôn nhân, hóa giải. Trang chỉ lấy ý, lời do trang tự viết, có ghi nguồn ở cuối trang Hợp tuổi và phần giải nghĩa VIP.
+- Hợp tuổi:
+  - Lục hợp chia hai loại. Dần Hợi, Thìn Dậu, Ngọ Mùi là hợp mà sinh cho nhau. Tý Sửu, Mão Tuất, Tỵ Thân là hợp mà khắc nhau, điểm thấp hơn một chút, kèm lời nhắc giữ sự tôn trọng.
+  - Cùng tuổi Thìn, Ngọ, Dậu hoặc Hợi là tự hình, không còn tính là tốt như cùng tuổi khác.
+  - Mỗi cặp can hợp có lời riêng: Giáp Kỷ ngay thẳng, Ất Canh nghĩa tình, Bính Tân nể trọng, Đinh Nhâm dễ rung động, Mậu Quý ít mặn mà.
+  - Ngoại lệ nạp âm: Hải Trung Kim, Sa Trung Kim không sợ Hỏa (trừ Tích Lịch Hỏa); Kiếm Phong Kim mừng gặp Hỏa; Đại Lâm Mộc, Bình Địa Mộc không sợ Kim (trừ Kiếm Phong Kim); Thiên Hà Thủy, Đại Hải Thủy không sợ Thổ; Thiên Thượng Hỏa, Tích Lịch Hỏa không sợ Thủy.
+  - Ghi chú riêng khi hai tuổi hợp cả can lẫn chi (thiên hợp địa hợp), xung cả can lẫn chi (thiên khắc địa xung), hoặc tuổi hợp mà mệnh sinh nhau. Tuổi đã hợp cả can lẫn chi thì mệnh khắc không bị trừ điểm.
+- Lời cho chuyện khó viết lại nhẹ nhàng, có hình ảnh: cha mẹ, sức khỏe, tình cảm, anh chị em khi ở mức khó. Không nhắc tới chết chóc, tù tội, ly hôn.
+- Phần VIP có khung "Việc thiện nên làm" ở năm đang xem và ở tháng khó, thay cho cúng sao, bùa chú hay thuốc men. Năm tuổi và năm xung cả can lẫn chi với năm sinh có lời nhắc giữ gìn.
+- Chưa dùng: ngoại lệ của mệnh Thổ (bản dịch ghi không rõ là mệnh nào), bảng năm hôn phối (chưa tìm ra quy tắc để tự tính), các phần chỉ dành cho Tứ Trụ.
+
 ## 16/12/2026
 
 ### Chuẩn bị cho người ngoài dùng thử
@@ -57,5 +71,6 @@ Ghi lại những gì đã làm, mới nhất ở trên. Trang web: https://iliv
 
 ## Việc còn lại
 - Nhờ người giỏi Tử Vi duyệt toàn bộ lời giải nghĩa.
+- Nhờ người giỏi Tử Vi duyệt phần đối chiếu sách Tứ Trụ và lời việc thiện.
 - Xem thử trên iPhone và iPad thật.
 - Nạp VIP bằng mã QR: cần máy chủ để xác nhận tiền và giữ nội dung VIP, chưa bắt đầu.

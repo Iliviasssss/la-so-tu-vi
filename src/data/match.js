@@ -3,16 +3,23 @@ export const KINDS = [['doi', 'Vợ chồng, người yêu'], ['viec', 'Làm ăn
 
 // Theo tuổi con giáp: [mức từ -2 đến 2, lời thường, tên gọi trong nghề]
 export const CHI_TEXT = {
-  luc: [2, '{a} và {b} dễ thân nhau, ở cạnh thấy thoải mái và tự nhiên bù cho nhau.', 'lục hợp'],
+  luc: [2, '{a} và {b} dễ thân nhau, ở cạnh thấy thoải mái và tự nhiên bù cho nhau.', 'lục hợp, hai chi sinh cho nhau'],
+  lucKhac: [1.5, '{a} và {b} rất dễ thân lúc mới quen, như lửa mới nhóm thì ấm. Để giữ lửa lâu, đừng để sự quen thuộc làm mất lời cảm ơn và sự tôn trọng.', 'lục hợp nhưng hai chi khắc nhau'],
   tam: [2, '{a} và {b} có cùng nhịp sống, dễ nhìn về một hướng và cùng nhau làm được việc dài hơi.', 'tam hợp'],
   same: [1, '{a} và {b} giống nhau nhiều nên dễ hiểu nhau. Khi cả hai cùng bướng thì cần một người dừng trước.', 'cùng tuổi con giáp'],
+  tu: [-0.5, '{a} và {b} giống nhau như soi gương, nên dễ thấy ngay điểm chưa vừa ý ở người kia. Khen nhiều hơn chê thì hai người sẽ rất hiểu nhau.', 'cùng tuổi tự hình'],
   none: [0, '{a} và {b} không quá giống, cũng không quá trái nhau. Hợp hay không tùy ở cách hai người đối xử với nhau.', 'không hợp, không xung'],
   hinh: [-1, '{a} và {b} đôi khi làm nhau khó chịu vì những chuyện nhỏ lặp lại. Nói ra sớm thì nhẹ hơn để dồn.', 'tương hình'],
   hai: [-1, '{a} và {b} dễ hiểu lầm ý tốt của nhau. Nên hỏi lại cho rõ trước khi buồn hoặc giận.', 'lục hại'],
   xung: [-2, '{a} và {b} có nhịp sống khác hẳn nhau: một người muốn đi, người kia muốn dừng. Cần chia việc rõ và cho nhau khoảng riêng.', 'lục xung'],
 }
 export const CAN_TEXT = {
-  hop: [1, 'Hai người dễ đồng ý về những việc quan trọng, bàn bạc thường ra kết quả.', 'thiên can hợp'],
+  // Năm cặp can hợp, mỗi cặp một kiểu (theo chương Thiên can hóa hợp, sách của Thiệu Vĩ Hoa)
+  hop0: [1, 'Hai người hợp theo kiểu ngay thẳng: giữ lời, tôn trọng nhau, bàn việc lớn thường dễ đồng ý.', 'thiên can hợp, kiểu trung chính'],
+  hop1: [1, 'Hai người hợp theo kiểu nghĩa tình: một người cứng, một người mềm, nên bàn bạc biết nhường và bù cho nhau.', 'thiên can hợp, kiểu nhân nghĩa'],
+  hop2: [1, 'Hai người hợp theo kiểu nể trọng: một người có uy, người kia tin và theo. Người có uy nhớ hỏi ý người kia trước khi quyết.', 'thiên can hợp, kiểu uy nghiêm'],
+  hop3: [1, 'Hai người dễ rung động và dễ cảm thông với nhau. Giữ sự chừng mực và rõ ràng thì tình cảm sẽ bền.', 'thiên can hợp, kiểu đa tình'],
+  hop4: [0.5, 'Hai người hợp nhau nhưng cách thể hiện khác xa: một người kiệm lời, một người mềm mỏng. Chủ động nói ra sự quan tâm thì càng gần nhau.', 'thiên can hợp, kiểu ít mặn mà'],
   none: [0, 'Mỗi người có cách nghĩ riêng, nhưng không chống nhau. Chịu nghe thì dễ thống nhất.', 'thiên can bình hòa'],
   xung: [-1, 'Hai người hay nhìn một việc theo hai hướng. Trước khi quyết việc lớn, nên để mỗi người nói hết ý của mình.', 'thiên can xung'],
 }
@@ -24,6 +31,19 @@ export const MENH_TEXT = {
   controls: [-1, '{a} dễ lấn át {b} mà không để ý. {a} nên hỏi ý trước khi quyết, {b} nên nói ra khi thấy không ổn.'],
   controlled: [-1, '{b} dễ lấn át {a} mà không để ý. {b} nên hỏi ý trước khi quyết, {a} nên nói ra khi thấy không ổn.'],
 }
+// Có mệnh không sợ, thậm chí mừng khi bị khắc. {v} là người bị khắc, {h} là người kia, {n} là mệnh của {v}
+export const MENH_EASE = {
+  not: '{h} có thể làm {v} thấy bị áp lực đôi lúc, nhưng mệnh {n} vững nên không bị lấn át. Hai người vẫn nâng đỡ nhau được.',
+  glad: '{h} hay thúc {v} làm tốt hơn. Với mệnh {n}, sự thúc ép này giống như lửa rèn thép: hơi nóng nhưng giúp {v} sắc sảo hơn.',
+  pair: 'Mệnh hai người có chỗ khắc nhau, nhưng tuổi đã hợp cả can lẫn chi nên chỗ khắc này nhẹ, không đáng lo.',
+}
+// Ghi chú khi cả can lẫn chi cùng hợp hoặc cùng xung
+export const PAIR_NOTE = {
+  hop: 'Hai tuổi hợp cả can lẫn chi, sách xưa gọi là thiên hợp địa hợp, một trong những cặp tuổi thuận nhất.',
+  goc: 'Tuổi hai người hợp nhau mà mệnh lại sinh cho nhau. Sách xưa ví cặp này như cây có gốc vững: gặp gió vẫn đứng được.',
+  xung: 'Hai tuổi xung cả can lẫn chi, sách xưa gọi là thiên khắc địa xung, cặp tuổi cần nhiều nhẫn nại nhất. Sách cũng ghi nhiều cặp như vậy vẫn bền nhờ biết nhường nhau, sống tử tế và làm nhiều việc thiện.',
+}
+
 // Cung phi bát trạch, chỉ dùng khi sống chung một nhà
 export const PHI_TEXT = {
   'Sinh Khí': [1.5, 'Về chung một nhà, hai người tiếp sức cho nhau, nhà cửa dễ ngày một khá.'],

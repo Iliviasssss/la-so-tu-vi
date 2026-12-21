@@ -75,17 +75,17 @@ export const TOPIC_STAR = {
 // Mức thuận của từng mặt: thuận, đan xen, khó
 export const TONE_LINE = {
   'Mệnh': ['Nhìn chung bạn có nền tốt để tự đi lên.', 'Bạn có cả thuận lợi lẫn trở ngại, kết quả tùy nhiều vào cách bạn chọn.', 'Bạn phải tự lực nhiều, đổi lại bản lĩnh được rèn sớm.'],
-  'Phụ Mẫu': ['Bạn nhận được chỗ dựa tốt từ cha mẹ hoặc người lớn.', 'Tình cảm với cha mẹ có, nhưng đôi lúc khác ý nhau.', 'Bạn và cha mẹ dễ khó hiểu nhau, hoặc phải tự lập sớm.'],
+  'Phụ Mẫu': ['Bạn nhận được chỗ dựa tốt từ cha mẹ hoặc người lớn.', 'Tình cảm với cha mẹ có, nhưng đôi lúc khác ý nhau.', 'Bạn và cha mẹ như hai cây khác mùa: thương nhau nhưng khó hiểu nhau, nên bạn sớm tự đứng vững.'],
   'Phúc Đức': ['Tinh thần của bạn khá vững, gặp khó thường có lối ra.', 'Bạn có lúc yên lúc lo, cần nghỉ ngơi đúng cách.', 'Bạn hay lo nghĩ, cần chăm sóc tinh thần nhiều hơn người khác.'],
   'Điền Trạch': ['Đường nhà cửa khá thuận.', 'Nhà cửa có được từ từ, qua vài lần thay đổi.', 'Chuyện nhà cửa đến chậm và tốn sức, càng cần chuẩn bị kỹ.'],
   'Quan Lộc': ['Đường công việc khá thuận, cơ hội đến đều.', 'Công việc có lúc lên lúc chững, đi đều thì vẫn tới.', 'Sự nghiệp cần nhiều công sức hơn người khác, thành quả thường đến sau.'],
   'Nô Bộc': ['Bạn có duyên gặp người tốt và được giúp đỡ.', 'Bạn bè có người tốt người không, nên chọn lọc.', 'Bạn dễ chịu thiệt vì bạn bè, tiền bạc nên rõ ràng.'],
   'Thiên Di': ['Ra ngoài, đi xa thường mang lại điều tốt cho bạn.', 'Ra ngoài có cơ hội lẫn phiền phức, nên chuẩn bị trước.', 'Ra ngoài bạn dễ gặp va chạm, nên chậm và cẩn thận.'],
-  'Tật Ách': ['Nền sức khỏe khá tốt.', 'Sức khỏe bình thường, tốt lên khi sống điều độ.', 'Bạn cần chăm sức khỏe kỹ hơn người khác và nên khám định kỳ.'],
+  'Tật Ách': ['Nền sức khỏe khá tốt.', 'Sức khỏe bình thường, tốt lên khi sống điều độ.', 'Cơ thể bạn như ngọn đèn cần châm dầu đều: chăm kỹ hơn người khác và khám định kỳ thì đèn sáng lâu.'],
   'Tài Bạch': ['Đường tiền bạc khá tốt.', 'Tiền bạc có lúc dư lúc thiếu, cần kế hoạch.', 'Đường tiền bạc còn nhiều trở ngại, nên đi chậm và chắc.'],
   'Tử Tức': ['Con cái mang lại nhiều niềm vui.', 'Nuôi dạy con có vui có lo, cần kiên nhẫn.', 'Đường con cái cần nhiều công sức và sự lắng nghe.'],
-  'Phu Thê': ['Nền tình cảm của bạn khá tốt.', 'Tình cảm có lúc ngọt lúc giận, hiểu nhau thì bền.', 'Tình cảm nhiều thử thách, không nên vội.'],
-  'Huynh Đệ': ['Anh chị em là chỗ dựa tốt.', 'Anh chị em thương nhau nhưng mỗi người một ý.', 'Anh chị em ít gần gũi, hoặc dễ bất hòa vì tiền bạc.'],
+  'Phu Thê': ['Nền tình cảm của bạn khá tốt.', 'Tình cảm có lúc ngọt lúc giận, hiểu nhau thì bền.', 'Đường tình cảm có đoạn gập ghềnh như thuyền gặp sóng: hai người cùng chèo thì qua, mỗi người một hướng thì dễ lạc nhau. Không nên vội.'],
+  'Huynh Đệ': ['Anh chị em là chỗ dựa tốt.', 'Anh chị em thương nhau nhưng mỗi người một ý.', 'Anh chị em như những ngón tay dài ngắn khác nhau: ít gần gũi, dễ va nhau vì tiền bạc, nhưng nắm lại thì vẫn thành sức mạnh.'],
 }
 
 // Lời khuyên cho các mặt không có bảng riêng theo sao: [nên, tránh]

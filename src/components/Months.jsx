@@ -44,6 +44,7 @@ export default function Months({ chart, year, minYear, onYear, onWhy }) {
           <p className="muted">Từ {dm(m.from)}/{m.from.year} đến {dm(m.to)}/{m.to.year} dương lịch{m.leap ? ', gồm cả tháng nhuận' : ''}{now.year === year && now.month === month ? '. Đây là tháng hiện tại' : ''}.</p>
           <p className="say">{m.focus}</p>
           <p><b>Việc nên làm:</b> {m.advice}</p>
+          {m.deed && <p><b>Việc thiện nên làm:</b> {m.deed}</p>}
           <button type="button" className="link" onClick={() => onWhy(m.palace)}>Vì sao nói vậy?</button>
         </div>
         <dl className="month-facts">

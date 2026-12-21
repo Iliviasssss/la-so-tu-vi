@@ -1,6 +1,8 @@
 import { list, plainPalace, readPlain } from '../lib/plain.js'
 import { Tone } from './Reading.jsx'
 import { useVip } from './Vip.jsx'
+import { KIND_NOTE } from '../data/kindness.js'
+import { BOOK } from '../data/sources.js'
 
 const cap = (s) => s[0].toUpperCase() + s.slice(1)
 
@@ -10,6 +12,17 @@ function Advice({ dos, avoids }) {
       {dos.length > 0 && <div className="do"><dt>Nên</dt><dd>{dos.map((x) => <p key={x}>{x}</p>)}</dd></div>}
       {avoids.length > 0 && <div className="avoid"><dt>Tránh</dt><dd>{avoids.map((x) => <p key={x}>{x}</p>)}</dd></div>}
     </dl>
+  )
+}
+
+// Hóa giải bằng việc thiện
+export function Deeds({ list: items }) {
+  return (
+    <div className="tip deeds">
+      <b>Việc thiện nên làm</b>
+      <ul>{items.map((t) => <li key={t}>{t}</li>)}</ul>
+      <p className="muted small">{KIND_NOTE}</p>
+    </div>
   )
 }
 
@@ -125,10 +138,12 @@ export default function Plain({ chart, year, onWhy, onAll, onMonths }) {
             <div><dt>Tháng thuận hơn</dt><dd>{list(y.easy)} âm lịch</dd></div>
             <div><dt>Tháng nên chậm lại</dt><dd>{list(y.hard)} âm lịch</dd></div>
           </dl>
+          {y.han && <p><b>{y.han.title}.</b> {y.han.text}</p>}
+          <Deeds list={y.deeds} />
           <div className="links-row">{why(y.index)}<button type="button" className="link" onClick={onMonths}>Xem từng tháng</button></div>
         </article>
       </div>
-      <p className="muted small">Tuổi ghi ở đây là tuổi mụ, lớn hơn tuổi tính theo ngày sinh khoảng một tuổi. Phần sức khỏe không phải chẩn đoán y tế.</p>
+      <p className="muted small">Tuổi ghi ở đây là tuổi mụ, lớn hơn tuổi tính theo ngày sinh khoảng một tuổi. Phần sức khỏe không phải chẩn đoán y tế. Năm tuổi, năm xung và việc thiện nên làm có tham khảo sách {BOOK}.</p>
     </section>
   )
 }
