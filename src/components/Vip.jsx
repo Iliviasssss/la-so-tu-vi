@@ -1,6 +1,23 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { KEY, SALT } from '../data/vipKey.js'
 import { hashPassword, isUnlocked, remember } from '../lib/vip.js'
+import { API, checkVip, lockVip, savedToken, unlockVip } from '../lib/api.js'
+
+// Có backend thì máy chủ kiểm tra mật khẩu. Không có thì kiểm tra ngay trên trình duyệt (bản thử).
+async function tryPassword(pass) {
+  if (API) return unlockVip(pass)
+  try {
+    return await hashPassword(pass, SALT) === KEY ? { ok: true } : { error: 'wrong' }
+  } catch {
+    return { error: 'browser' }
+  }
+}
+const ERRORS = {
+  wrong: () => 'Mật khẩu chưa đúng. Bạn kiểm tra rồi nhập lại.',
+  wait: (r) => `Bạn đã nhập sai nhiều lần. Thử lại sau khoảng ${r.minutes} phút nhé.`,
+  offline: () => 'Chưa kết nối được máy chủ. Bạn thử lại sau ít phút.',
+  browser: () => 'Trình duyệt này chưa mở khóa được. Bạn thử Chrome hoặc Safari bản mới.',
+}
 
 const Ctx = createContext({ vip: false, ask: () => {}, lock: () => {} })
 export const useVip = () => useContext(Ctx)
@@ -22,12 +39,9 @@ function UnlockDialog({ onClose, onOk }) {
     e.preventDefault()
     if (!pass.trim()) return setError('Bạn nhập mật khẩu VIP.')
     setBusy(true)
-    try {
-      if (await hashPassword(pass, SALT) === KEY) return onOk()
-      setError('Mật khẩu chưa đúng. Bạn kiểm tra rồi nhập lại.')
-    } catch {
-      setError('Trình duyệt này chưa mở khóa được. Bạn thử Chrome hoặc Safari bản mới.')
-    }
+    const r = await tryPassword(pass)
+    if (r.ok) return onOk()
+    setError(ERRORS[r.error](r))
     setBusy(false)
   }
   return (
@@ -51,13 +65,15 @@ function UnlockDialog({ onClose, onOk }) {
 }
 
 export function VipProvider({ children }) {
-  const [vip, setVip] = useState(() => isUnlocked(KEY))
+  const [vip, setVip] = useState(() => (API ? !!savedToken() : isUnlocked(KEY)))
   const [open, setOpen] = useState(false)
+  // Hỏi lại máy chủ xem phiên VIP còn hạn không. Máy chủ chưa trả lời thì giữ nguyên.
+  useEffect(() => { if (API) checkVip().then((v) => v !== null && setVip(v)) }, [])
   const value = useMemo(() => ({
-    vip, ask: () => setOpen(true), lock: () => { remember(''); setVip(false); window.scrollTo(0, 0) },
+    vip, ask: () => setOpen(true), lock: () => { if (API) lockVip(); else remember(''); setVip(false); window.scrollTo(0, 0) },
   }), [vip])
   const ok = () => {
-    remember(KEY)
+    if (!API) remember(KEY)
     setVip(true)
     setOpen(false)
     // Chờ phần VIP hiện ra rồi mới cuộn tới

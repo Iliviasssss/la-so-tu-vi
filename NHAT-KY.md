@@ -2,6 +2,16 @@
 
 Ghi lại những gì đã làm, mới nhất ở trên. Trang web: https://iliviasssss.github.io/la-so-tu-vi/
 
+## 21/12/2026 (chiều)
+
+### Tách hai phần: frontend và backend
+- Thêm thư mục `backend`: máy chủ Node.js (Express) nối SQL Server trên máy này, đăng nhập bằng tài khoản Windows. Cơ sở dữ liệu tên `TuVi`.
+- Mở khóa VIP khi chạy trên máy giờ do máy chủ kiểm tra: nhập đúng thì máy chủ cấp mã phiên 30 ngày, lưu trong bảng `VipSessions` (chỉ lưu mã băm). Khóa VIP lại thì xóa phiên.
+- Nhập sai 5 lần trong 10 phút thì bị chặn 10 phút. Máy chủ tắt thì trang báo "Chưa kết nối được máy chủ".
+- Mật khẩu VIP giữ nguyên như cũ, lưu dạng mã băm trong `backend/.env` (không đưa lên GitHub).
+- Trang trên GitHub Pages chưa dùng backend, vẫn mở khóa như cũ. Muốn khách thật dùng thì phải đưa backend ra Internet.
+- Cách chạy ghi trong `backend/README.md`.
+
 ## 21/12/2026
 
 ### Đối chiếu với sách Dự đoán theo Tứ Trụ (Thiệu Vĩ Hoa)
@@ -73,4 +83,5 @@ Ghi lại những gì đã làm, mới nhất ở trên. Trang web: https://iliv
 - Nhờ người giỏi Tử Vi duyệt toàn bộ lời giải nghĩa.
 - Nhờ người giỏi Tử Vi duyệt phần đối chiếu sách Tứ Trụ và lời việc thiện.
 - Xem thử trên iPhone và iPad thật.
+- Đưa backend ra Internet (Cloudflare Tunnel hoặc dịch vụ có sẵn) rồi cho trang thật dùng backend; sau đó làm nạp VIP bằng mã QR.
 - Nạp VIP bằng mã QR: cần máy chủ để xác nhận tiền và giữ nội dung VIP, chưa bắt đầu.

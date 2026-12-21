@@ -1,0 +1,3 @@
+node_modules
+# Cấu hình và mật khẩu riêng của máy, không đưa lên GitHub
+.env

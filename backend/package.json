@@ -1,0 +1,22 @@
+{
+  "name": "tu-vi-backend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Máy chủ cho trang Lá số Tử Vi: mở khóa VIP, sau này nhận tiền qua mã QR",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "tao-csdl": "node scripts/tao-csdl.js",
+    "mat-khau": "node scripts/doi-mat-khau.js",
+    "test": "node --test \"test/*.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "msnodesqlv8": "^6.3.1",
+    "mssql": "^12.8.9"
+  }
+}
