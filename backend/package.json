@@ -11,7 +11,8 @@
     "mat-khau": "node scripts/doi-mat-khau.js",
     "test": "node --test \"test/*.js\"",
     "da-nhan-tien": "node scripts/da-nhan-tien.js",
-    "xem-don": "node scripts/xem-don.js"
+    "xem-don": "node scripts/xem-don.js",
+    "nap-du-lieu": "node scripts/nap-du-lieu.js"
   },
   "engines": {
     "node": ">=22"

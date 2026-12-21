@@ -9,7 +9,7 @@ const allStars = (p) => [...p.majors, ...p.minors]
 export const majorsText = (p) => list(p.majors.map((s) => s.name))
 
 // Các cặp phụ tinh được luận chung
-const SETS = [
+export const SETS = [
   { stars: ['Tả Phù', 'Hữu Bật'], text: 'dễ có người giúp sức, làm việc theo nhóm thuận.' },
   { stars: ['Văn Xương', 'Văn Khúc'], text: 'lợi cho học hành, giấy tờ và diễn đạt.' },
   { stars: ['Thiên Khôi', 'Thiên Việt'], text: 'được người trên hoặc người có kinh nghiệm nâng đỡ.' },
@@ -23,21 +23,21 @@ const SETS = [
   { stars: ['Thiên Khốc', 'Thiên Hư'], text: 'tâm trạng dễ xuống, cần người tâm sự.' },
 ]
 
-const HOA_TEXT = {
+export const HOA_TEXT = {
   Lộc: 'mang đến thuận lợi và nguồn lợi',
   Quyền: 'tăng tính chủ động và quyền hạn',
   Khoa: 'thêm danh tiếng, quý nhân và sự hóa giải',
   Kỵ: 'là nơi dễ vướng mắc, cần để tâm nhiều hơn',
 }
 
-const MINOR_W = {
+export const MINOR_W = {
   'Tả Phù': 1, 'Hữu Bật': 1, 'Văn Xương': 1, 'Văn Khúc': 1, 'Thiên Khôi': 1, 'Thiên Việt': 1, 'Lộc Tồn': 1.5,
   'Thiên Mã': 0.5, 'Thiên Đức': 0.5, 'Nguyệt Đức': 0.5, 'Phúc Đức': 0.5, 'Long Đức': 0.5, 'Giải Thần': 0.5,
   'Địa Không': -1.5, 'Địa Kiếp': -1.5, 'Kình Dương': -1, 'Đà La': -1, 'Hỏa Tinh': -1, 'Linh Tinh': -1,
   'Tang Môn': -0.5, 'Bạch Hổ': -0.5, 'Thiên Hình': -0.5, 'Thiên Khốc': -0.5, 'Thiên Hư': -0.5, 'Đại Hao': -0.5,
 }
-const HOA_W = { Lộc: 2, Quyền: 1, Khoa: 1.5, Kỵ: -2 }
-const BRIGHT_W = { M: 2, V: 1.5, Đ: 1, B: 0, H: -1.5 }
+export const HOA_W = { Lộc: 2, Quyền: 1, Khoa: 1.5, Kỵ: -2 }
+export const BRIGHT_W = { M: 2, V: 1.5, Đ: 1, B: 0, H: -1.5 }
 
 function rawScore(p) {
   let s = 0
@@ -131,7 +131,7 @@ function patterns(chart) {
   return out
 }
 
-const MENH_CUC = {
+export const MENH_CUC = {
   same: ['Mệnh và Cục cùng hành', 'Con người và hoàn cảnh ăn khớp, làm gì cũng khá thuận tay.'],
   generated: ['Cục sinh Mệnh', 'Hoàn cảnh nuôi dưỡng con người, thường gặp thời và được hỗ trợ.'],
   generates: ['Mệnh sinh Cục', 'Phải bỏ nhiều công sức cho hoàn cảnh, lo cho người khác trước mình.'],
@@ -140,7 +140,7 @@ const MENH_CUC = {
 }
 export const menhCucText = (chart) => MENH_CUC[chart.menhCuc]
 
-const THAN_CU = {
+export const THAN_CU = {
   'Mệnh': 'Thân và Mệnh ở cùng một cung, tính cách trước sau như một, tự quyết định đời mình.',
   'Phúc Đức': 'Nửa sau cuộc đời hướng về dòng họ và đời sống tinh thần.',
   'Quan Lộc': 'Nửa sau cuộc đời đặt trọng tâm vào sự nghiệp.',
@@ -172,7 +172,7 @@ export function readOverview(chart) {
   }
 }
 
-const THEME = {
+export const THEME = {
   'Mệnh': 'bản thân, hình ảnh cá nhân và những khởi đầu mới',
   'Phụ Mẫu': 'cha mẹ, cấp trên, giấy tờ và học tập',
   'Phúc Đức': 'đời sống tinh thần, họ hàng và sự nghỉ ngơi',
@@ -186,7 +186,7 @@ const THEME = {
   'Phu Thê': 'tình cảm và hôn nhân',
   'Huynh Đệ': 'anh chị em và những người ngang hàng',
 }
-const TONE_TEXT = {
+export const TONE_TEXT = {
   good: 'Các sao hội về nhìn chung thuận, có thể chủ động mở rộng.',
   mid: 'Thuận và khó đan xen, nên đi từng bước và giữ dự phòng.',
   hard: 'Sao gây cản trở khá nhiều, nên giữ thế thủ và tránh quyết định vội.',

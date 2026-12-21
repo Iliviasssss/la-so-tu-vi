@@ -2,6 +2,15 @@
 
 Ghi lại những gì đã làm, mới nhất ở trên. Trang web: https://iliviasssss.github.io/la-so-tu-vi/
 
+## 21/12/2026 (khuya)
+
+### Đưa dữ liệu của trang vào SQL Server
+- Lệnh mới `npm run nap-du-lieu` (trong thư mục backend) đưa toàn bộ dữ liệu của trang vào cơ sở dữ liệu `TuVi`, schema `NoiDung`: 17 bảng, 1.953 dòng.
+- Danh mục có bảng riêng: 10 can, 12 chi, 60 hoa giáp, giờ sinh, tiết khí, 93 sao, độ sáng, tứ hóa, 12 cung, lời giải chính tinh tại cung, Tràng Sinh, trực ngày, thần trực, 28 sao, ngày lễ.
+- Mọi câu chữ khác (giải nghĩa VIP, vận tháng, hợp tuổi, việc thiện, ký hiệu, trọng số chấm điểm...) nằm trong bảng `LoiGiai`, mỗi câu một dòng. Bảng `NhomDuLieu` ghi mỗi bộ lấy từ tệp nào và để làm gì.
+- Đã đối chiếu từng câu với mã nguồn: khớp hết.
+- Trang vẫn đọc dữ liệu từ mã như cũ; bảng trong SQL Server là bản sao để xem và tra cứu. Sửa trong SSMS sẽ bị ghi đè ở lần nạp sau.
+
 ## 21/12/2026 (tối)
 
 ### Nạp VIP bằng mã QR (chạy trên máy)

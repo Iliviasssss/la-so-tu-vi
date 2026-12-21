@@ -151,6 +151,8 @@ const S = {
   'Điếu Khách': ['Hỏa', 'hung', 'Chủ về thăm hỏi, khoa trương, nhắc chú ý té ngã.'],
   'Trực Phù': ['Kim', 'hung', 'Chủ về thẳng tính, hao tốn nhỏ.'],
 }
+// Toàn bộ bảng sao, dùng khi đưa dữ liệu vào cơ sở dữ liệu
+export const STAR_INFO = S
 export const starInfo = (name) => {
   const [hanh, kind, text] = S[name]
   return { hanh, kind, text }

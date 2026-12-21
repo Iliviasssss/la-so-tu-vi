@@ -1,7 +1,7 @@
 import { CAN, CHI, dayCC, hourCC, mod, monthCC, napAm, tietKhi, tietMonthChi, yearCC } from './canchi.js'
 import { jdFromDate, jdToDate, solarToLunar } from './lunar.js'
 
-const THAN = [
+export const THAN = [
   ['Thanh Long', 1], ['Minh Đường', 1], ['Thiên Hình', 0], ['Chu Tước', 0], ['Kim Quỹ', 1], ['Bảo Quang', 1],
   ['Bạch Hổ', 0], ['Ngọc Đường', 1], ['Thiên Lao', 0], ['Huyền Vũ', 0], ['Tư Mệnh', 1], ['Câu Trần', 0],
 ]
@@ -11,7 +11,7 @@ const godOf = (baseChi, chi) => THAN[mod(chi - (mod(baseChi - 2, 12) % 6) * 2, 1
 export const ACTIVITIES = ['Cưới hỏi', 'Khai trương', 'Động thổ', 'Nhập trạch', 'Xuất hành', 'Ký kết', 'Cầu tài', 'An táng', 'Chữa bệnh', 'Tế lễ']
 
 // Thập nhị trực: [tên, việc nên, việc kiêng]
-const TRUC = [
+export const TRUC = [
   ['Kiến', ['Xuất hành', 'Tế lễ', 'Cầu tài'], ['Động thổ', 'An táng', 'Khai trương']],
   ['Trừ', ['Chữa bệnh', 'Tế lễ'], ['Cưới hỏi', 'Xuất hành', 'Ký kết']],
   ['Mãn', ['Tế lễ', 'Cầu tài', 'Khai trương'], ['An táng', 'Chữa bệnh', 'Động thổ']],
@@ -26,14 +26,14 @@ const TRUC = [
   ['Bế', ['An táng'], ['Khai trương', 'Xuất hành', 'Chữa bệnh', 'Cưới hỏi']],
 ]
 
-const TU = ['Giác', 'Cang', 'Đê', 'Phòng', 'Tâm', 'Vĩ', 'Cơ', 'Đẩu', 'Ngưu', 'Nữ', 'Hư', 'Nguy', 'Thất', 'Bích', 'Khuê', 'Lâu', 'Vị', 'Mão', 'Tất', 'Chủy', 'Sâm', 'Tỉnh', 'Quỷ', 'Liễu', 'Tinh', 'Trương', 'Dực', 'Chẩn']
+export const TU = ['Giác', 'Cang', 'Đê', 'Phòng', 'Tâm', 'Vĩ', 'Cơ', 'Đẩu', 'Ngưu', 'Nữ', 'Hư', 'Nguy', 'Thất', 'Bích', 'Khuê', 'Lâu', 'Vị', 'Mão', 'Tất', 'Chủy', 'Sâm', 'Tỉnh', 'Quỷ', 'Liễu', 'Tinh', 'Trương', 'Dực', 'Chẩn']
 
-const HY_THAN = ['Đông Bắc', 'Tây Bắc', 'Tây Nam', 'Nam', 'Đông Nam']
-const TAI_THAN = ['Đông Nam', 'Đông Nam', 'Đông', 'Đông', 'Bắc', 'Nam', 'Tây Nam', 'Tây Nam', 'Tây', 'Tây Bắc']
+export const HY_THAN = ['Đông Bắc', 'Tây Bắc', 'Tây Nam', 'Nam', 'Đông Nam']
+export const TAI_THAN = ['Đông Nam', 'Đông Nam', 'Đông', 'Đông', 'Bắc', 'Nam', 'Tây Nam', 'Tây Nam', 'Tây', 'Tây Bắc']
 
-const DUONG_CONG = ['13/1', '11/2', '9/3', '7/4', '5/5', '3/6', '1/7', '29/7', '27/8', '25/9', '23/10', '21/11', '19/12']
-const LE_AM = { '1/1': 'Tết Nguyên đán', '2/1': 'Mùng 2 Tết', '3/1': 'Mùng 3 Tết', '15/1': 'Rằm tháng Giêng', '3/3': 'Tết Hàn thực', '10/3': 'Giỗ Tổ Hùng Vương', '15/4': 'Lễ Phật đản', '5/5': 'Tết Đoan ngọ', '7/7': 'Thất tịch', '15/7': 'Vu lan', '15/8': 'Tết Trung thu', '9/9': 'Tết Trùng cửu', '23/12': 'Ông Công ông Táo' }
-const LE_DUONG = { '1/1': 'Tết Dương lịch', '14/2': 'Lễ tình nhân', '8/3': 'Quốc tế Phụ nữ', '30/4': 'Ngày Giải phóng miền Nam', '1/5': 'Quốc tế Lao động', '1/6': 'Quốc tế Thiếu nhi', '2/9': 'Quốc khánh', '20/10': 'Phụ nữ Việt Nam', '20/11': 'Nhà giáo Việt Nam', '24/12': 'Đêm Giáng sinh', '25/12': 'Giáng sinh' }
+export const DUONG_CONG = ['13/1', '11/2', '9/3', '7/4', '5/5', '3/6', '1/7', '29/7', '27/8', '25/9', '23/10', '21/11', '19/12']
+export const LE_AM = { '1/1': 'Tết Nguyên đán', '2/1': 'Mùng 2 Tết', '3/1': 'Mùng 3 Tết', '15/1': 'Rằm tháng Giêng', '3/3': 'Tết Hàn thực', '10/3': 'Giỗ Tổ Hùng Vương', '15/4': 'Lễ Phật đản', '5/5': 'Tết Đoan ngọ', '7/7': 'Thất tịch', '15/7': 'Vu lan', '15/8': 'Tết Trung thu', '9/9': 'Tết Trùng cửu', '23/12': 'Ông Công ông Táo' }
+export const LE_DUONG = { '1/1': 'Tết Dương lịch', '14/2': 'Lễ tình nhân', '8/3': 'Quốc tế Phụ nữ', '30/4': 'Ngày Giải phóng miền Nam', '1/5': 'Quốc tế Lao động', '1/6': 'Quốc tế Thiếu nhi', '2/9': 'Quốc khánh', '20/10': 'Phụ nữ Việt Nam', '20/11': 'Nhà giáo Việt Nam', '24/12': 'Đêm Giáng sinh', '25/12': 'Giáng sinh' }
 
 export const WEEKDAYS = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ Nhật']
 

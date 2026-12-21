@@ -67,6 +67,37 @@ Bảng `Orders` giữ các đơn, bảng `Payments` giữ mọi khoản tiền v
 Bảng `VipSessions`: mỗi lần mở khóa thành công (nhập mật khẩu hoặc nạp tiền) trên một máy là một dòng.
 Chỉ lưu **mã băm** của mã phiên, nên người xem được bảng cũng không dùng lại được.
 
+## Dữ liệu nội dung (schema NoiDung)
+Toàn bộ dữ liệu của trang được đưa vào SQL Server để xem và tra cứu trong SSMS:
+
+```powershell
+npm run nap-du-lieu
+```
+
+| Bảng | Có gì |
+|---|---|
+| `ThienCan`, `DiaChi` | 10 can, 12 chi: âm dương, hành, hướng Hỷ thần và Tài thần |
+| `LucThapHoaGiap` | 60 hoa giáp: can, chi, mệnh nạp âm, hành, nghĩa |
+| `GioSinh`, `TietKhi` | 13 khung giờ sinh, 24 tiết khí |
+| `Sao` | 93 sao: hành, nhóm (chính, cát, hung), âm dương, ý nghĩa |
+| `DoSangSao` | Độ sáng của từng sao ở từng cung (Miếu, Vượng, Đắc, Bình, Hãm) |
+| `TuHoa` | Tứ hóa theo can năm |
+| `Cung` | 12 cung: ý nghĩa, tên đời thường, tên cho trẻ em |
+| `ChinhTinhTaiCung` | Lời giải 14 chính tinh ở 12 cung, kèm lời thường khi sao sáng và tối |
+| `TrangSinh` | Vòng Tràng Sinh |
+| `TrucNgay`, `ThanTrucNgay`, `NhiThapBatTu`, `NgayLe` | Dữ liệu lịch vạn niên |
+| `NhomDuLieu` | Danh sách các bộ câu chữ, mỗi bộ ghi rõ lấy từ tệp nào và để làm gì |
+| `LoiGiai` | Mọi câu chữ còn lại (giải nghĩa VIP, vận tháng, hợp tuổi, việc thiện...), mỗi câu một dòng |
+
+Ví dụ xem lời khuyên tình cảm theo sao Tử Vi:
+```sql
+SELECT ThuTu, NoiDung FROM NoiDung.LoiGiai WHERE Nhom = 'TOPIC_STAR' AND Khoa1 = N'Phu Thê' AND Khoa2 = N'Tử Vi' ORDER BY ThuTu
+```
+
+Nguồn vẫn là mã của frontend (thư mục `src`). Mỗi lần chạy `nap-du-lieu` các bảng này được tạo lại từ đầu,
+nên **sửa trực tiếp trong SSMS sẽ bị ghi đè**. Lệnh tự đếm và báo nếu số dòng không khớp mã nguồn.
+Mật khẩu VIP không được đưa vào. Các thuật toán an sao (vị trí Lộc Tồn, Thiên Mã...) vẫn nằm trong mã, không phải dữ liệu.
+
 ## An toàn
 - Máy chủ chỉ nghe trên chính máy này (`127.0.0.1`), máy khác trong mạng không vào được.
 - Trang trên GitHub Pages **chưa dùng** backend này, vẫn kiểm tra mật khẩu trên trình duyệt như cũ.
