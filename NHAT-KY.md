@@ -2,6 +2,14 @@
 
 Ghi lại những gì đã làm, mới nhất ở trên. Trang web: https://iliviasssss.github.io/la-so-tu-vi/
 
+## 22/12/2026
+
+### Thêm cách cục từ sách Tử Vi Đẩu Số Toàn Thư
+- Tổng quan có thêm mục "Cách cục trong lá số": tự nhận ra 50 thế sao có tên (trước có 5), ví dụ Nhật lệ trung thiên, Thất Sát triều đẩu, Lộc Mã ở Thiên Di.
+- Tên và điều kiện tham khảo chương Cách cục và phần phú (tr. 141 đến 162) của bản Vũ Tài Lục dịch và bình chú, có ghi nguồn trên trang. Lời giải thích tự viết, không chép sách.
+- Không đưa vào những câu nói về chết yểu, tù tội, nghèo hèn hay chê bai phụ nữ. Cách khó được viết thành lời nhắc nhẹ kèm việc nên làm.
+- `npm run nap-du-lieu` giờ tự thêm bộ dữ liệu mới vào SQL Server mà không đụng tới bộ đã có. Đã thêm bộ `PATTERN`.
+
 ## 21/12/2026 (khuya, tiếp)
 
 ### Trang đọc dữ liệu từ SQL Server

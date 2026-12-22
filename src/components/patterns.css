@@ -1,0 +1,5 @@
+.over-patterns { grid-column: 1 / -1; display: grid; gap: 12px; }
+.over-patterns .facts { grid-template-columns: 1fr 1fr; column-gap: 56px; }
+.over-patterns .facts div, .over-patterns .facts div:first-child { padding: 12px 0; }
+.over-patterns .facts .muted { font-weight: 400; }
+@media (max-width: 720px) { .over-patterns .facts { grid-template-columns: 1fr; } }

@@ -15,11 +15,33 @@ const insert = (req, table, cols, rows) => {
     `INSERT INTO NoiDung.${table} (${names.join(', ')}) SELECT ${names.join(', ')} FROM OPENJSON(@j) WITH (${names.map((n) => `${n} ${cols[n]} '$.${n}'`).join(', ')})`)
 }
 
+const GROUP_COLS = { Ma: 'varchar(40)', Tep: 'nvarchar(60)', MoTa: 'nvarchar(300)', SoDong: 'int' }
+const TEXT_COLS = { Nhom: 'varchar(40)', Khoa1: 'nvarchar(60)', Khoa2: 'nvarchar(60)', Khoa3: 'nvarchar(100)', ThuTu: 'smallint', NoiDung: 'nvarchar(max)', So: 'float' }
+async function insertGroups(tx, list) {
+  await insert(new sql.Request(tx), 'NhomDuLieu', GROUP_COLS, list.map((g) => ({ Ma: g.name, Tep: `src/${g.file}`, MoTa: g.about, SoDong: g.rows.length })))
+  await insert(new sql.Request(tx), 'LoiGiai', TEXT_COLS, list.flatMap((g) => g.rows))
+}
+
 const pool = await getPool()
 const old = await pool.request().query("SELECT OBJECT_ID('NoiDung.LoiGiai') AS id")
 if (old.recordset[0].id && !process.argv.includes('--lam-lai')) {
-  console.log('Các bảng NoiDung đã có dữ liệu và trang đang đọc từ đó, nên không ghi đè.')
-  console.log('Muốn làm lại từ mã nguồn (mất mọi chỗ đã sửa trong SSMS): npm run nap-du-lieu -- --lam-lai')
+  // Chỉ thêm những bộ câu chữ chưa có trong bảng, không đụng tới bộ đã có
+  const have = new Set((await pool.request().query('SELECT Ma FROM NoiDung.NhomDuLieu')).recordset.map((r) => r.Ma))
+  const missing = groups.filter((g) => !have.has(g.name))
+  if (missing.length) {
+    const add = new sql.Transaction(pool)
+    await add.begin()
+    try {
+      await insertGroups(add, missing)
+      await add.commit()
+    } catch (e) {
+      await add.rollback()
+      throw e
+    }
+    for (const g of missing) console.log(`Đã thêm bộ mới ${g.name}: ${g.rows.length} dòng (${g.about})`)
+  } else console.log('Không có bộ dữ liệu mới.')
+  console.log('Các bộ đã có trong bảng được giữ nguyên, kể cả chỗ đã sửa trong SSMS.')
+  console.log('Muốn làm lại tất cả từ mã nguồn (mất mọi chỗ đã sửa): npm run nap-du-lieu -- --lam-lai')
   await closePool()
   process.exit(0)
 }
@@ -28,9 +50,7 @@ await tx.begin()
 try {
   await new sql.Request(tx).batch(readFileSync(new URL('../db/noi-dung.sql', import.meta.url), 'utf8'))
   for (const [table, cols, rows] of tables) await insert(new sql.Request(tx), table, cols, rows)
-  await insert(new sql.Request(tx), 'NhomDuLieu', { Ma: 'varchar(40)', Tep: 'nvarchar(60)', MoTa: 'nvarchar(300)', SoDong: 'int' },
-    groups.map((g) => ({ Ma: g.name, Tep: `src/${g.file}`, MoTa: g.about, SoDong: g.rows.length })))
-  await insert(new sql.Request(tx), 'LoiGiai', { Nhom: 'varchar(40)', Khoa1: 'nvarchar(60)', Khoa2: 'nvarchar(60)', Khoa3: 'nvarchar(100)', ThuTu: 'smallint', NoiDung: 'nvarchar(max)', So: 'float' }, loiGiai)
+  await insertGroups(tx, groups)
   await tx.commit()
 } catch (e) {
   await tx.rollback()

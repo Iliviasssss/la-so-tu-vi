@@ -1,5 +1,6 @@
 import { mod } from './canchi.js'
 import { related, yearLuck } from './chart.js'
+import { readPatterns } from './patterns.js'
 import { BRIGHT_LABEL, MAJOR_PROFILE, starInfo } from '../data/stars.js'
 import { MAJOR_AT, PALACE_INFO } from '../data/palaceReadings.js'
 import { NAP_AM_INFO, TRANG_SINH_INFO } from '../data/terms.js'
@@ -114,23 +115,6 @@ export function readPalace(chart, i) {
   }
 }
 
-// Cách cục nhận diện theo chính tinh ở Mệnh, tam hợp và xung chiếu
-function patterns(chart) {
-  const r = related(chart.menh)
-  const names = (ks) => new Set(ks.flatMap((k) => chart.palaces[k].majors.map((s) => s.name)))
-  const m = names([chart.menh])
-  const tri = names([chart.menh, ...r.tamHop])
-  const all = names([chart.menh, ...r.tamHop, r.xung])
-  const has = (s, ...n) => n.every((x) => s.has(x))
-  const out = []
-  if (has(all, 'Tử Vi', 'Thiên Phủ', 'Vũ Khúc', 'Thiên Tướng')) out.push(['Tử Phủ Vũ Tướng', 'Thiên về quản lý và tổ chức, hợp môi trường ổn định, có thứ bậc.'])
-  if (has(tri, 'Thất Sát', 'Phá Quân', 'Tham Lang')) out.push(['Sát Phá Tham', 'Thiên về hành động và khai phá, đời nhiều biến động nhưng cũng nhiều cơ hội.'])
-  if (has(all, 'Thiên Cơ', 'Thái Âm', 'Thiên Đồng', 'Thiên Lương')) out.push(['Cơ Nguyệt Đồng Lương', 'Thiên về chuyên môn, hoạch định và phục vụ, hợp công việc bền lâu.'])
-  if (has(m, 'Cự Môn', 'Thái Dương')) out.push(['Cự Nhật đồng cung', 'Có tài ăn nói và lòng nhiệt thành, hợp nghề dùng lời.'])
-  if (has(m, 'Thái Dương', 'Thái Âm')) out.push(['Nhật Nguyệt đồng cung', 'Trong người có cả nóng và lạnh, lúc cởi mở lúc khép kín.'])
-  return out
-}
-
 export const MENH_CUC = {
   same: ['Mệnh và Cục cùng hành', 'Con người và hoàn cảnh ăn khớp, làm gì cũng khá thuận tay.'],
   generated: ['Cục sinh Mệnh', 'Hoàn cảnh nuôi dưỡng con người, thường gặp thời và được hỗ trợ.'],
@@ -167,8 +151,8 @@ export function readOverview(chart) {
         ? ['Âm Dương thuận lý', 'Cung Mệnh hợp với âm dương của năm sinh, việc thường đi đúng hướng.']
         : ['Âm Dương nghịch lý', 'Cung Mệnh trái với âm dương của năm sinh, việc hay phải đi đường vòng.'],
       [thanName === 'Mệnh' ? 'Thân Mệnh đồng cung' : `Thân cư ${thanName}`, THAN_CU[thanName]],
-      ...patterns(chart),
     ],
+    patterns: readPatterns(chart),
   }
 }
 

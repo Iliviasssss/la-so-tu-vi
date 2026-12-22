@@ -103,7 +103,7 @@ Khi chạy trên máy cùng backend, trang gọi `GET /api/noi-dung` lúc mở v
 - Backend tắt hoặc chưa nạp dữ liệu: trang tự dùng dữ liệu sẵn trong mã.
 - Bản trên GitHub Pages không có backend nên vẫn dùng dữ liệu trong mã.
 
-`npm run nap-du-lieu` chỉ tạo bảng lần đầu. Đã có dữ liệu thì lệnh không ghi đè, để giữ chỗ bạn đã sửa.
+`npm run nap-du-lieu` tạo bảng ở lần đầu. Những lần sau lệnh chỉ thêm bộ câu chữ mới, không ghi đè bộ đã có, để giữ chỗ bạn đã sửa.
 Muốn làm lại từ mã nguồn (mất mọi chỗ đã sửa trong SSMS): `npm run nap-du-lieu -- --lam-lai`.
 Mật khẩu VIP không được đưa vào. Các thuật toán an sao (vị trí Lộc Tồn, Thiên Mã...) vẫn nằm trong mã, không phải dữ liệu.
 

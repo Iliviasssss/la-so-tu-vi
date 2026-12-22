@@ -60,6 +60,7 @@ export const GROUPS = [
   ['data/terms.js', 'SYMBOLS', 'Giải thích ký hiệu trong ô lá số'],
   ['data/traits.js', 'HANH_TRAIT', 'Nét tính cách theo hành của mệnh'],
   ['data/traits.js', 'STAR_TRAIT', 'Nét tính cách theo chính tinh ở Mệnh'],
+  ['data/patterns.js', 'PATTERN', 'Cách cục trong lá số: 0 tên, 1 lời giải thích'],
   ['lib/reading.js', 'SETS', 'Các cặp phụ tinh luận chung'],
   ['lib/reading.js', 'HOA_TEXT', 'Ý nghĩa tứ hóa trong luận giải'],
   ['lib/reading.js', 'MENH_CUC', 'Quan hệ Mệnh và Cục'],
@@ -78,6 +79,7 @@ export const GROUPS = [
   ['data/themes.js', 'THEMES', 'Giao diện theo mệnh nạp âm: thư mục tranh, màu, số đo'],
   ['data/site.js', 'SITE', 'Tên và địa chỉ trang'],
   ['data/sources.js', 'BOOK', 'Sách tham khảo'],
+  ['data/sources.js', 'BOOK_TUVI', 'Sách tham khảo cho phần cách cục'],
 ].map(([file, name, about]) => ({ file, name, about, optional: OPTIONAL.includes(file) }))
 
 const { CAN, CHI, CHI_HANH, NAP_AM, TIET, HOURS } = canchi

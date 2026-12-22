@@ -4,7 +4,9 @@ import { BRIGHT_LABEL } from '../data/stars.js'
 import { hanhClass } from './ChartGrid.jsx'
 import { PlainPalace } from './Plain.jsx'
 import { AREA } from '../data/plain.js'
+import { BOOK_TUVI } from '../data/sources.js'
 import { useVip } from './Vip.jsx'
+import './patterns.css'
 
 const toneClass = { good: 'gold', mid: '', hard: 'red' }
 export const Tone = ({ tone }) => <span className={`tag ${toneClass[tone.key]}`}>{tone.label}</span>
@@ -25,6 +27,16 @@ export function Overview({ chart, onInfo }) {
             <dd>Hai sao chủ quản theo tuổi của bạn. <button type="button" className="link" onClick={() => onInfo('chu-menh')}>Xem giải thích</button></dd>
           </div>
         </dl>
+        {o.patterns.length > 0 && (
+          <div className="over-patterns">
+            <h3>Cách cục trong lá số</h3>
+            <p>Những thế sao có tên riêng mà lá số này có. Mỗi thế chỉ là một nét, cần xem cùng cả lá số.</p>
+            <dl className="facts">
+              {o.patterns.map((x) => <div key={x.key + x.palace}><dt>{x.name}{!x.name.includes(x.palace) && <span className="muted"> ở cung {x.palace}</span>}</dt><dd>{x.text}</dd></div>)}
+            </dl>
+            <p className="muted small">Tên và cách nhận ra các thế sao có tham khảo sách {BOOK_TUVI}. Lời giải thích do trang tự viết.</p>
+          </div>
+        )}
       </div>
   )
   return (
