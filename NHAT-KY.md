@@ -4,6 +4,12 @@ Ghi lại những gì đã làm, mới nhất ở trên. Trang web: https://iliv
 
 ## 22/12/2026
 
+### Đổi Tứ Hóa tuổi Canh theo sách Tân Biên và tuvi.vn
+- Tuổi Canh giờ là Thái Âm hóa Khoa, Thiên Đồng hóa Kỵ. Trước đây trang để ngược lại, theo một trường phái khác.
+- Lý do: đối chiếu sách Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang) và một lá số thử trên tuvi.vn thì cả hai đều theo cách này.
+- Ảnh hưởng: lời giải của người tuổi Canh (1980, 1990, 2000...), hạn của các năm và tháng Canh, và phi hóa từ cung có can Canh.
+- Bảng `TuHoa` trong SQL Server đã sửa theo.
+
 ### Thêm năng khiếu và "Điều nên chuẩn bị trước" từ sách Tử Vi Tổng Hợp
 - Phần giải nghĩa VIP có thêm mục "Năng khiếu và sở trường": việc có thể hợp (20 hướng), cách học, cách nói, cách kiếm và giữ tiền, nét tính cách, chỗ dựa khi gặp khó. Tổng cộng 63 lời, đọc từ tổ hợp phụ tinh. Người chưa đủ 18 tuổi không có phần tiền bạc.
 - Thêm mục "Điều nên chuẩn bị trước", viết lại bốn chương nặng của sách (gian phi, đa phu, yểu thọ, họa) theo ba lớp: sách xưa ghi gì, hiểu theo đời nay, việc làm được ngay. Lớp sách xưa nằm trong ô bấm mở, kèm câu nhắc đây không phải kết luận về người xem.

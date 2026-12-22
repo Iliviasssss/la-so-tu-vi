@@ -8,7 +8,7 @@ export const TU_HOA = [
   ['Thái Âm', 'Thiên Đồng', 'Thiên Cơ', 'Cự Môn'],
   ['Tham Lang', 'Thái Âm', 'Hữu Bật', 'Thiên Cơ'],
   ['Vũ Khúc', 'Tham Lang', 'Thiên Lương', 'Văn Khúc'],
-  ['Thái Dương', 'Vũ Khúc', 'Thiên Đồng', 'Thái Âm'],
+  ['Thái Dương', 'Vũ Khúc', 'Thái Âm', 'Thiên Đồng'],
   ['Cự Môn', 'Thái Dương', 'Văn Khúc', 'Văn Xương'],
   ['Thiên Lương', 'Tử Vi', 'Tả Phù', 'Vũ Khúc'],
   ['Phá Quân', 'Cự Môn', 'Thái Âm', 'Tham Lang'],
