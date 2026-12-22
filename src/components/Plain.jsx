@@ -1,5 +1,6 @@
 import { list, plainPalace, readPlain } from '../lib/plain.js'
 import { Tone } from './Reading.jsx'
+import { Cautions, Talents } from './Talents.jsx'
 import { useVip } from './Vip.jsx'
 import { KIND_NOTE } from '../data/kindness.js'
 import { BOOK } from '../data/sources.js'
@@ -117,6 +118,8 @@ export default function Plain({ chart, year, onWhy, onAll, onMonths }) {
       </div>
       <button type="button" className="btn" onClick={onAll}>Xem đủ 12 mặt của cuộc sống</button>
 
+      <Talents chart={chart} child={r.child} />
+
       <h3>Bạn đang ở đâu trên đường đời</h3>
       <div className="now">
         {stage && (
@@ -143,6 +146,8 @@ export default function Plain({ chart, year, onWhy, onAll, onMonths }) {
           <div className="links-row">{why(y.index)}<button type="button" className="link" onClick={onMonths}>Xem từng tháng</button></div>
         </article>
       </div>
+      <Cautions chart={chart} child={r.child} />
+
       <p className="muted small">Tuổi ghi ở đây là tuổi mụ, lớn hơn tuổi tính theo ngày sinh khoảng một tuổi. Phần sức khỏe không phải chẩn đoán y tế. Năm tuổi, năm xung và việc thiện nên làm có tham khảo sách {BOOK}.</p>
     </section>
   )

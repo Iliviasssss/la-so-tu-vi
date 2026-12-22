@@ -61,6 +61,10 @@ export const GROUPS = [
   ['data/traits.js', 'HANH_TRAIT', 'Nét tính cách theo hành của mệnh'],
   ['data/traits.js', 'STAR_TRAIT', 'Nét tính cách theo chính tinh ở Mệnh'],
   ['data/patterns.js', 'PATTERN', 'Cách cục trong lá số: 0 tên, 1 lời giải thích'],
+  ['data/talents.js', 'TALENT_GROUP', 'Tên các nhóm năng khiếu'],
+  ['data/talents.js', 'TALENT', 'Năng khiếu và sở trường: 0 nhãn, 1 lời giải thích'],
+  ['data/cautions.js', 'CAUTION', 'Điều nên chuẩn bị trước: old sách xưa, now đời nay, calm khi không có dấu hiệu, todo việc nên làm'],
+  ['data/cautions.js', 'CAUTION_SIGN', 'Lời nhắc riêng khi lá số có dấu hiệu'],
   ['lib/reading.js', 'SETS', 'Các cặp phụ tinh luận chung'],
   ['lib/reading.js', 'HOA_TEXT', 'Ý nghĩa tứ hóa trong luận giải'],
   ['lib/reading.js', 'MENH_CUC', 'Quan hệ Mệnh và Cục'],
@@ -80,6 +84,7 @@ export const GROUPS = [
   ['data/site.js', 'SITE', 'Tên và địa chỉ trang'],
   ['data/sources.js', 'BOOK', 'Sách tham khảo'],
   ['data/sources.js', 'BOOK_TUVI', 'Sách tham khảo cho phần cách cục'],
+  ['data/sources.js', 'BOOK_TONGHOP', 'Sách tham khảo cho phần năng khiếu và điều nên chuẩn bị'],
 ].map(([file, name, about]) => ({ file, name, about, optional: OPTIONAL.includes(file) }))
 
 const { CAN, CHI, CHI_HANH, NAP_AM, TIET, HOURS } = canchi

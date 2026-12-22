@@ -1,0 +1,11 @@
+.talents { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 56px; }
+.talents h4 { margin: 0 0 4px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.talents dl { margin: 0; }
+.talents dl div { padding: 10px 0; }
+.talents dt { font-weight: 600; }
+.talents dd { margin: 2px 0 0; }
+.cautions { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; align-items: start; }
+.cautions article { display: grid; gap: 10px; }
+.plain .cautions .small, .cautions header p, .cautions h4, .cautions ul, .cautions p { margin: 0; }
+.cautions .old { display: grid; gap: 8px; padding-top: 8px; }
+@media (max-width: 720px) { .talents, .cautions { grid-template-columns: 1fr; } }

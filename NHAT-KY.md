@@ -4,6 +4,13 @@ Ghi lại những gì đã làm, mới nhất ở trên. Trang web: https://iliv
 
 ## 22/12/2026
 
+### Thêm năng khiếu và "Điều nên chuẩn bị trước" từ sách Tử Vi Tổng Hợp
+- Phần giải nghĩa VIP có thêm mục "Năng khiếu và sở trường": việc có thể hợp (20 hướng), cách học, cách nói, cách kiếm và giữ tiền, nét tính cách, chỗ dựa khi gặp khó. Tổng cộng 63 lời, đọc từ tổ hợp phụ tinh. Người chưa đủ 18 tuổi không có phần tiền bạc.
+- Thêm mục "Điều nên chuẩn bị trước", viết lại bốn chương nặng của sách (gian phi, đa phu, yểu thọ, họa) theo ba lớp: sách xưa ghi gì, hiểu theo đời nay, việc làm được ngay. Lớp sách xưa nằm trong ô bấm mở, kèm câu nhắc đây không phải kết luận về người xem.
+- Trang không đoán ai gian, ai nhiều đời vợ chồng, ai yểu. Lời nhắc tình duyên giống nhau cho nam và nữ. Năm giờ sinh "khó nuôi" chỉ nhắc như tư liệu, không tính cho bé nào. Trẻ em chỉ thấy phần sức khỏe và an toàn.
+- Nguồn: Tử Vi Tổng Hợp, Nguyễn Phát Lộc. Có ghi trên trang, câu chữ tự viết.
+- SQL Server có thêm các bộ `TALENT`, `TALENT_GROUP`, `CAUTION`, `CAUTION_SIGN`, `BOOK_TONGHOP` trong bảng `LoiGiai`.
+
 ### Thêm cách cục từ sách Tử Vi Đẩu Số Toàn Thư
 - Tổng quan có thêm mục "Cách cục trong lá số": tự nhận ra 50 thế sao có tên (trước có 5), ví dụ Nhật lệ trung thiên, Thất Sát triều đẩu, Lộc Mã ở Thiên Di.
 - Tên và điều kiện tham khảo chương Cách cục và phần phú (tr. 141 đến 162) của bản Vũ Tài Lục dịch và bình chú, có ghi nguồn trên trang. Lời giải thích tự viết, không chép sách.
