@@ -9,3 +9,4 @@
 .plain .cautions .small, .cautions header p, .cautions h4, .cautions ul, .cautions p { margin: 0; }
 .cautions .old { display: grid; gap: 8px; padding-top: 8px; }
 @media (max-width: 720px) { .talents, .cautions { grid-template-columns: 1fr; } }
+@media (min-width: 721px) { .fly section:first-child { grid-row: span 2; } }

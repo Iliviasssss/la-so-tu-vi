@@ -85,6 +85,12 @@ export const GROUPS = [
   ['data/sources.js', 'BOOK', 'Sách tham khảo'],
   ['data/sources.js', 'BOOK_TUVI', 'Sách tham khảo cho phần cách cục'],
   ['data/sources.js', 'BOOK_TONGHOP', 'Sách tham khảo cho phần năng khiếu và điều nên chuẩn bị'],
+  // Phi hóa
+  ['data/flying.js', 'FLY_SOURCE', 'Phi hóa: cung phát và tên mục'],
+  ['data/flying.js', 'FLY_LABEL', 'Phi hóa: nhãn đứng trước tên lĩnh vực'],
+  ['data/flying.js', 'FLY', 'Phi hóa: lời giải theo nguồn, hóa, cung nhận'],
+  ['data/flying.js', 'FLY_NOTE', 'Phi hóa: lời khi Lộc và Kỵ cùng một cung'],
+  ['data/sources.js', 'BOOK_HALAC', 'Sách tham khảo cho phần phi hóa'],
   // Trang so sánh sách
   ['data/books.js', 'BOOK_POINTS', 'So sánh sách: các ý chính'],
   ['data/books.js', 'BOOK_TABLES', 'So sánh sách: các bảng (title tên, note lời dẫn, head tiêu đề cột, rows các dòng)'],

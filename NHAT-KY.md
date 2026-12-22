@@ -4,6 +4,13 @@ Ghi lại những gì đã làm, mới nhất ở trên. Trang web: https://iliv
 
 ## 22/12/2026
 
+### Thêm lời giải phi hóa cho từng lá số
+- Phần giải nghĩa VIP có thêm mục "Tâm sức, công việc và tiền bạc đi về đâu", nằm sau "Năng khiếu và sở trường".
+- Cách đọc: can của cung Mệnh, Quan Lộc, Tài Bạch cho các hóa bay sang cung khác. Mệnh đọc cả bốn hóa, Quan Lộc và Tài Bạch đọc Lộc và Kỵ. Tổng cộng 96 lời, thêm một lời khi Lộc và Kỵ cùng tới một cung.
+- Ý tham khảo sách Hà Lạc phái (tr. 32 đến 38), viết lại cho nhẹ. Lời về Hóa Kỵ luôn kết bằng một việc làm được. Bỏ các câu về bệnh tật, chuyện chăn gối và lời khắt khe với phụ nữ.
+- Người chưa đủ 18 tuổi không có mục này.
+- Nội dung nằm trong SQL Server ở các bộ `FLY`, `FLY_LABEL`, `FLY_SOURCE`, `FLY_NOTE`, `BOOK_HALAC`.
+
 ### Thêm trang so sánh các sách Tử Vi
 - Trang mới ở `#/sach`, ai cũng xem được. Mở từ mục "Sách" trên thanh menu (máy tính) hoặc link cuối trang (điện thoại).
 - So bốn cuốn: Tân Biên, Toàn Thư, Tổng Hợp và cuốn mới Hà Lạc phái Tử Vi (Phương Ngoại Nhân). Có tám bảng: bốn cuốn sách, cách lập lá số, Tứ Hóa tuổi Canh, độ sáng, cách luận, phi hóa, Hóa Kỵ của cung Mệnh, lỗi in.

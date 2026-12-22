@@ -1,6 +1,7 @@
 import { list, plainPalace, readPlain } from '../lib/plain.js'
 import { Tone } from './Reading.jsx'
 import { Cautions, Talents } from './Talents.jsx'
+import Flying from './Flying.jsx'
 import { useVip } from './Vip.jsx'
 import { KIND_NOTE } from '../data/kindness.js'
 import { BOOK } from '../data/sources.js'
@@ -119,6 +120,8 @@ export default function Plain({ chart, year, onWhy, onAll, onMonths }) {
       <button type="button" className="btn" onClick={onAll}>Xem đủ 12 mặt của cuộc sống</button>
 
       <Talents chart={chart} child={r.child} />
+
+      <Flying chart={chart} child={r.child} />
 
       <h3>Bạn đang ở đâu trên đường đời</h3>
       <div className="now">
