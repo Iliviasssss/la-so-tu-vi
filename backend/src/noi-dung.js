@@ -85,6 +85,10 @@ export const GROUPS = [
   ['data/sources.js', 'BOOK', 'Sách tham khảo'],
   ['data/sources.js', 'BOOK_TUVI', 'Sách tham khảo cho phần cách cục'],
   ['data/sources.js', 'BOOK_TONGHOP', 'Sách tham khảo cho phần năng khiếu và điều nên chuẩn bị'],
+  // Trang so sánh sách
+  ['data/books.js', 'BOOK_POINTS', 'So sánh sách: các ý chính'],
+  ['data/books.js', 'BOOK_TABLES', 'So sánh sách: các bảng (title tên, note lời dẫn, head tiêu đề cột, rows các dòng)'],
+  ['data/books.js', 'BOOK_LIMITS', 'So sánh sách: giới hạn'],
 ].map(([file, name, about]) => ({ file, name, about, optional: OPTIONAL.includes(file) }))
 
 const { CAN, CHI, CHI_HANH, NAP_AM, TIET, HOURS } = canchi

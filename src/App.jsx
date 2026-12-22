@@ -8,17 +8,20 @@ import DayLeaf from './components/DayLeaf.jsx'
 import ChartPage from './components/ChartPage.jsx'
 import Almanac from './components/Almanac.jsx'
 import Match from './components/Match.jsx'
+import Books from './components/Books.jsx'
 import { VipPanel, useVip } from './components/Vip.jsx'
+
+const readRoute = () => (/^#\/?sach(\?|$)/.test(location.hash) ? { page: 'sach' } : parseHash(location.hash))
 
 export default function App() {
   const { vip, lock } = useVip()
-  const [route, setRoute] = useState(() => parseHash(location.hash))
+  const [route, setRoute] = useState(readRoute)
   const [lastInput, setLastInput] = useState(route.page === 'la-so' ? route.input : null)
   const [editing, setEditing] = useState(false)
 
   useEffect(() => {
     const on = () => {
-      const r = parseHash(location.hash)
+      const r = readRoute()
       setRoute(r)
       setEditing(false)
       if (r.page === 'la-so' && r.input) setLastInput(r.input)
@@ -50,6 +53,7 @@ export default function App() {
             <a href={chart ? chartHash(lastInput) : '#/la-so'} aria-current={route.page === 'la-so' ? 'page' : undefined}>Lá số</a>
             <a href="#/hop-tuoi" aria-current={route.page === 'hop-tuoi' ? 'page' : undefined}>Hợp tuổi</a>
             <a href="#/lich" aria-current={route.page === 'lich' ? 'page' : undefined}>Lịch<span className="wide-only">&nbsp;vạn niên</span></a>
+            <a className="nav-sach" href="#/sach" aria-current={route.page === 'sach' ? 'page' : undefined}>Sách</a>
           </nav>
         </div>
       </header>
@@ -72,11 +76,12 @@ export default function App() {
         {route.page === 'hop-tuoi' && !vip && <VipPanel title="Xem hợp tuổi dành cho VIP" />}
         {route.page === 'hop-tuoi' && vip && <Match key={location.hash} a={route.a || lastInput} b={route.b} kind={route.kind} />}
         {route.page === 'lich' && <Almanac initial={route.date} chart={chart} />}
+        {route.page === 'sach' && <Books />}
       </main>
 
       <footer className="wrap foot">
         <p>Luận giải được ghép tự động từ ý nghĩa truyền thống của các sao, chỉ để tham khảo và chiêm nghiệm. Không thay cho lời khuyên y tế, pháp lý hay tài chính.</p>
-        <p>An sao theo phái Việt Nam, âm lịch tính theo múi giờ +7. Tháng nhuận: từ ngày 16 tính sang tháng sau.</p>
+        <p>An sao theo phái Việt Nam, âm lịch tính theo múi giờ +7. Tháng nhuận: từ ngày 16 tính sang tháng sau. <a href="#/sach">So sánh các sách Tử Vi</a></p>
         {vip && <p>VIP đang mở trên máy này. <button type="button" className="link" onClick={lock}>Khóa VIP lại</button></p>}
       </footer>
     </>

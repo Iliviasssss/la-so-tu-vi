@@ -4,6 +4,13 @@ Ghi lại những gì đã làm, mới nhất ở trên. Trang web: https://iliv
 
 ## 22/12/2026
 
+### Thêm trang so sánh các sách Tử Vi
+- Trang mới ở `#/sach`, ai cũng xem được. Mở từ mục "Sách" trên thanh menu (máy tính) hoặc link cuối trang (điện thoại).
+- So bốn cuốn: Tân Biên, Toàn Thư, Tổng Hợp và cuốn mới Hà Lạc phái Tử Vi (Phương Ngoại Nhân). Có tám bảng: bốn cuốn sách, cách lập lá số, Tứ Hóa tuổi Canh, độ sáng, cách luận, phi hóa, Hóa Kỵ của cung Mệnh, lỗi in.
+- Sách Hà Lạc cũng ghi tuổi Canh là Thái Âm hóa Khoa, Thiên Đồng hóa Kỵ, giống cách trang vừa đổi.
+- Bản PDF sách Hà Lạc là bản dịch máy, nên chỉ lấy những ý đọc rõ nghĩa và ghi chú điều này trên trang.
+- Nội dung nằm trong SQL Server ở ba bộ `BOOK_POINTS`, `BOOK_TABLES`, `BOOK_LIMITS`.
+
 ### Đổi Tứ Hóa tuổi Canh theo sách Tân Biên và tuvi.vn
 - Tuổi Canh giờ là Thái Âm hóa Khoa, Thiên Đồng hóa Kỵ. Trước đây trang để ngược lại, theo một trường phái khác.
 - Lý do: đối chiếu sách Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang) và một lá số thử trên tuvi.vn thì cả hai đều theo cách này.
